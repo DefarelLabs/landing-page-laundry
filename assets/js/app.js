@@ -234,7 +234,7 @@ const PERMANA_CONFIG = {
   stats: [
     {
       id: 'pelanggan',
-      target: 1500,
+      target: 500,
       current: 0,
       suffix: '+',
       label: 'Pelanggan Puas',
