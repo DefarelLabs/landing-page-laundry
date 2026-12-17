@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Permana Laundry — Laundry Kiloan & Express Modern di Tangerang</title>
-  <meta name="description" content="Layanan laundry kiloan, express 6 jam, satuan, dan bedcover di outlet Permana Laundry Tangerang. Higienis 1 mesin 1 pelanggan, wangi tahan lama, dan selesai tepat waktu." />
+  <title>Permana Laundry — Laundry Kiloan, Satuan &amp; Express Modern di Tangerang</title>
+  <meta name="description" content="Layanan laundry kiloan, express 1 hari, cuci kilat 6 jam, satuan, setrika uap, dan bedcover di outlet Permana Laundry Tangerang. Higienis 1 mesin 1 pelanggan, wangi tahan lama, dan selesai tepat waktu." />
 
   <!-- Anti-FOUC Dark Mode Script -->
   <script>
@@ -59,6 +59,26 @@
   x-data="laundryApp()"
   class="bg-slate-50 text-slate-800 antialiased transition-colors duration-300 dark:bg-slate-950 dark:text-slate-100 selection:bg-sky-600 selection:text-white"
 >
+
+  <!-- ====================================================================== -->
+  <!-- FLOATING TOAST FEEDBACK                                                -->
+  <!-- ====================================================================== -->
+  <div
+    x-cloak
+    x-show="toastMessage"
+    x-transition:enter="transition ease-out duration-300"
+    x-transition:enter-start="opacity-0 translate-y-4 scale-95"
+    x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+    x-transition:leave="transition ease-in duration-200"
+    x-transition:leave-start="opacity-100 translate-y-0 scale-100"
+    x-transition:leave-end="opacity-0 translate-y-3 scale-95"
+    class="fixed bottom-24 left-1/2 -translate-x-1/2 sm:left-6 sm:translate-x-0 sm:bottom-6 z-50 flex items-center gap-2.5 rounded-2xl border border-sky-400/40 bg-slate-900/95 px-4 py-3 text-xs sm:text-sm font-semibold text-white shadow-2xl backdrop-blur-md"
+  >
+    <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400">
+      ✓
+    </span>
+    <span x-text="toastMessage"></span>
+  </div>
 
   <!-- ====================================================================== -->
   <!-- FLOATING NAVBAR + READING PROGRESS LINE                                -->
@@ -257,42 +277,43 @@
       </div>
 
       <!-- Ambient Glowing Orbs -->
-      <div class="pointer-events-none absolute -top-24 right-8 z-0 h-[420px] w-[420px] rounded-full bg-sky-500/20 blur-3xl animate-float-slow"></div>
+      <div class="pointer-events-none absolute -top-24 right-8 z-0 h-[440px] w-[440px] rounded-full bg-sky-500/20 blur-3xl animate-float-slow"></div>
       <div class="pointer-events-none absolute bottom-8 left-1/4 z-0 h-80 w-80 rounded-full bg-cyan-400/15 blur-3xl animate-float-reverse"></div>
+      <div class="pointer-events-none absolute top-1/3 left-10 z-0 h-64 w-64 rounded-full bg-emerald-400/10 blur-3xl animate-float-slow"></div>
 
       <!-- Floating Translucent Soap Bubbles Effect (Kiri, Tengah & Kanan) -->
       <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-[15] overflow-hidden">
         <!-- Area Kiri -->
-        <span class="bubble" style="left: 6%; width: 20px; height: 20px; --dur: 13s; --delay: -2s;"></span>
-        <span class="bubble" style="left: 16%; width: 30px; height: 30px; --dur: 16s; --delay: -8s;"></span>
-        <span class="bubble" style="left: 25%; width: 16px; height: 16px; --dur: 11s; --delay: -5s;"></span>
+        <span class="bubble" style="left: 5%; width: 22px; height: 22px; --dur: 13s; --delay: -2s;"></span>
+        <span class="bubble" style="left: 15%; width: 32px; height: 32px; --dur: 16s; --delay: -8s;"></span>
+        <span class="bubble" style="left: 24%; width: 16px; height: 16px; --dur: 11s; --delay: -5s;"></span>
 
-        <!-- Area Tengah (Celah antara Teks Kiri & Kartu Kanan) -->
-        <span class="bubble" style="left: 34%; width: 24px; height: 24px; --dur: 14s; --delay: -1s;"></span>
-        <span class="bubble" style="left: 41%; width: 32px; height: 32px; --dur: 17s; --delay: -9s;"></span>
+        <!-- Area Tengah -->
+        <span class="bubble" style="left: 33%; width: 26px; height: 26px; --dur: 14s; --delay: -1s;"></span>
+        <span class="bubble" style="left: 41%; width: 34px; height: 34px; --dur: 17s; --delay: -9s;"></span>
         <span class="bubble" style="left: 47%; width: 18px; height: 18px; --dur: 12s; --delay: -4s;"></span>
-        <span class="bubble" style="left: 53%; width: 26px; height: 26px; --dur: 15s; --delay: -11s;"></span>
-        <span class="bubble" style="left: 58%; width: 15px; height: 15px; --dur: 11s; --delay: -6s;"></span>
+        <span class="bubble" style="left: 53%; width: 28px; height: 28px; --dur: 15s; --delay: -11s;"></span>
+        <span class="bubble" style="left: 59%; width: 15px; height: 15px; --dur: 11s; --delay: -6s;"></span>
 
         <!-- Area Kanan -->
-        <span class="bubble" style="left: 67%; width: 22px; height: 22px; --dur: 14s; --delay: -3s;"></span>
-        <span class="bubble" style="left: 77%; width: 28px; height: 28px; --dur: 16s; --delay: -10s;"></span>
-        <span class="bubble" style="left: 86%; width: 18px; height: 18px; --dur: 12s; --delay: -7s;"></span>
-        <span class="bubble" style="left: 93%; width: 24px; height: 24px; --dur: 15s; --delay: -2s;"></span>
+        <span class="bubble" style="left: 68%; width: 24px; height: 24px; --dur: 14s; --delay: -3s;"></span>
+        <span class="bubble" style="left: 77%; width: 30px; height: 30px; --dur: 16s; --delay: -10s;"></span>
+        <span class="bubble" style="left: 86%; width: 19px; height: 19px; --dur: 12s; --delay: -7s;"></span>
+        <span class="bubble" style="left: 93%; width: 26px; height: 26px; --dur: 15s; --delay: -2s;"></span>
       </div>
 
       <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <!-- Kolom Kiri: Copywriting & CTA Utama -->
-          <div x-init="observeReveal($el, 40)" class="reveal-up lg:col-span-7">
+          <div class="lg:col-span-7">
             <!-- Badge Kecil -->
-            <div class="inline-flex items-center gap-2.5 rounded-full border border-sky-400/35 bg-sky-500/15 px-4 py-1.5 backdrop-blur-md mb-6 shadow-glow">
+            <div class="hero-stagger-1 inline-flex items-center gap-2.5 rounded-full border border-sky-400/35 bg-sky-500/15 px-4 py-1.5 backdrop-blur-md mb-6 shadow-glow">
               <span class="relative flex h-2.5 w-2.5">
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-sky-400"></span>
               </span>
               <span class="text-xs sm:text-sm font-semibold tracking-wide text-sky-200">
-                Laundry Kiloan &amp; Express di Tangerang
+                Laundry Kiloan, Satuan &amp; Express di Tangerang
               </span>
               <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-cyan-300 animate-twinkle" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
@@ -300,22 +321,22 @@
             </div>
 
             <!-- Headline Besar -->
-            <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.13]">
-              Cucian bersih, wangi, dan <span class="bg-gradient-to-r from-sky-400 via-cyan-300 to-teal-300 bg-clip-text text-transparent">selesai tepat waktu.</span>
+            <h1 class="hero-stagger-2 font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.13]">
+              Cucian bersih, wangi, dan <span class="animate-gradient-text bg-gradient-to-r from-sky-400 via-cyan-300 to-emerald-300 bg-clip-text text-transparent">selesai tepat waktu.</span>
             </h1>
 
             <!-- Subheadline -->
-            <p class="mt-6 text-base sm:text-lg text-slate-200/90 leading-relaxed max-w-2xl">
+            <p class="hero-stagger-3 mt-6 text-base sm:text-lg text-slate-200/90 leading-relaxed max-w-2xl">
               Permana Laundry menghadirkan standar pencucian higienis <strong>1 mesin untuk 1 pelanggan</strong>, deterjen antibakteri ramah serat kain, dengan outlet yang nyaman dan mudah dijangkau di Kota Tangerang.
             </p>
 
             <!-- 2 Tombol CTA -->
-            <div class="mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+            <div class="hero-stagger-4 mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
               <a
                 href="#check-price"
                 class="btn-shimmer group inline-flex items-center justify-center gap-2.5 rounded-2xl bg-sky-600 px-7 py-4 text-base font-semibold text-white shadow-lg shadow-sky-600/35 transition-all duration-200 hover:bg-sky-500 hover:-translate-y-0.5 hover:shadow-sky-500/50 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:ring-offset-2 focus:ring-offset-slate-900"
               >
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="4" y="2" width="16" height="20" rx="2" />
                   <line x1="8" y1="6" x2="16" y2="6" />
                   <line x1="8" y1="10" x2="16" y2="10" />
@@ -338,7 +359,7 @@
             </div>
 
             <!-- Highlight Keunggulan Singkat -->
-            <div class="mt-12 grid grid-cols-2 sm:grid-cols-3 gap-4 border-t border-white/15 pt-7 max-w-2xl">
+            <div class="hero-stagger-5 mt-12 grid grid-cols-2 sm:grid-cols-3 gap-4 border-t border-white/15 pt-7 max-w-2xl">
               <div class="flex items-center gap-2.5 text-sm text-slate-200">
                 <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sky-500/25 text-sky-300 font-bold">✓</span>
                 <span>1 Mesin 1 Pelanggan</span>
@@ -355,8 +376,8 @@
           </div>
 
           <!-- Kolom Kanan: Interactive Washing Drum & Live Status Card -->
-          <div x-init="observeReveal($el, 160)" class="reveal-scale lg:col-span-5">
-            <div class="animate-float-slow rounded-3xl border border-white/20 bg-slate-900/55 p-6 backdrop-blur-xl shadow-2xl text-white">
+          <div class="hero-stagger-4 lg:col-span-5">
+            <div class="animate-float-slow rounded-3xl border border-white/20 bg-slate-900/60 p-6 backdrop-blur-xl shadow-2xl text-white">
               <!-- Card Top Header -->
               <div class="flex items-center justify-between border-b border-white/15 pb-4">
                 <div>
@@ -374,9 +395,9 @@
                 <template x-for="mode in heroMachineModes" :key="mode.id">
                   <button
                     type="button"
-                    @click="activeMachineMode = mode.id"
+                    @click="selectMachineMode(mode.id)"
                     :class="activeMachineMode === mode.id
-                      ? 'bg-sky-500 text-white shadow-md'
+                      ? 'bg-sky-500 text-white shadow-md scale-[1.02]'
                       : 'text-slate-300 hover:text-white hover:bg-white/5'"
                     class="rounded-xl py-2 px-2 text-[11px] font-bold transition-all duration-200"
                     x-text="mode.label"
@@ -385,9 +406,14 @@
               </div>
 
               <!-- Animated SVG Washing Machine Porthole -->
-              <div class="mt-5 flex items-center gap-5 rounded-2xl bg-gradient-to-br from-sky-950/80 to-slate-900/90 p-4 border border-sky-400/20">
+              <div class="mt-5 flex items-center gap-5 rounded-2xl bg-gradient-to-br from-sky-950/85 to-slate-900/95 p-4 border border-sky-400/25">
                 <div class="relative h-24 w-24 shrink-0">
-                  <div class="absolute inset-0 rounded-full border-4 border-slate-600/80 bg-slate-950 shadow-inner flex items-center justify-center overflow-hidden">
+                  <div
+                    :class="activeMachineMode === 'wash'
+                      ? 'border-sky-400/70 shadow-sky-500/25'
+                      : (activeMachineMode === 'dry' ? 'border-amber-400/70 shadow-amber-500/25' : 'border-emerald-400/70 shadow-emerald-500/25')"
+                    class="absolute inset-0 rounded-full border-4 bg-slate-950 shadow-lg flex items-center justify-center overflow-hidden transition-colors duration-500"
+                  >
                     <svg class="absolute inset-0 h-full w-full" viewBox="0 0 100 100">
                       <defs>
                         <clipPath id="drumClip">
@@ -395,26 +421,35 @@
                         </clipPath>
                       </defs>
                       <g clip-path="url(#drumClip)">
+                        <!-- Air / Energi Gelombang -->
                         <path
-                          class="animate-wave-flow"
-                          :fill="activeMachineMode === 'wash' ? 'rgba(14,165,233,0.45)' : (activeMachineMode === 'dry' ? 'rgba(251,191,36,0.32)' : 'rgba(52,211,153,0.35)')"
+                          class="animate-wave-flow transition-colors duration-500"
+                          :fill="activeMachineMode === 'wash' ? 'rgba(14,165,233,0.48)' : (activeMachineMode === 'dry' ? 'rgba(251,191,36,0.34)' : 'rgba(52,211,153,0.36)')"
                           d="M0 55 Q 25 45, 50 55 T 100 55 T 150 55 T 200 55 V 100 H 0 Z"
                         />
-                        <g class="animate-drum-spin">
-                          <circle cx="50" cy="50" r="34" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2" stroke-dasharray="8 6" />
-                          <rect x="34" y="32" width="16" height="12" rx="4" fill="rgba(56,189,248,0.75)" />
-                          <rect x="52" y="52" width="15" height="11" rx="4" fill="rgba(255,255,255,0.75)" />
-                          <circle cx="42" cy="60" r="4" fill="rgba(186,230,253,0.9)" />
+                        <!-- Drum Berputar -->
+                        <g :class="activeMachineMode === 'dry' ? 'animate-drum-spin-fast' : 'animate-drum-spin'">
+                          <circle cx="50" cy="50" r="34" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="2" stroke-dasharray="8 6" />
+                          <rect x="34" y="32" width="16" height="12" rx="4" fill="rgba(56,189,248,0.8)" />
+                          <rect x="52" y="52" width="15" height="11" rx="4" fill="rgba(255,255,255,0.8)" />
+                          <circle cx="42" cy="60" r="4" fill="rgba(186,230,253,0.92)" />
+                          <circle cx="62" cy="36" r="3" fill="rgba(167,243,208,0.85)" />
+                        </g>
+                        <!-- Efek Uap saat mode Setrika Uap -->
+                        <g x-show="activeMachineMode === 'iron'">
+                          <circle class="animate-steam-1" cx="36" cy="54" r="4" fill="rgba(255,255,255,0.45)" />
+                          <circle class="animate-steam-2" cx="50" cy="58" r="5" fill="rgba(255,255,255,0.4)" />
+                          <circle class="animate-steam-3" cx="64" cy="52" r="4" fill="rgba(255,255,255,0.45)" />
                         </g>
                       </g>
                     </svg>
-                    <div class="pointer-events-none absolute inset-1 rounded-full border border-white/25 bg-gradient-to-tr from-transparent via-white/5 to-white/20"></div>
+                    <div class="pointer-events-none absolute inset-1 rounded-full border border-white/25 bg-gradient-to-tr from-transparent via-white/5 to-white/25"></div>
                   </div>
                 </div>
 
                 <!-- Dynamic Telemetry Details -->
                 <div class="min-w-0 flex-1">
-                  <div class="flex items-center gap-2">
+                  <div class="flex flex-wrap items-center gap-1.5">
                     <span class="rounded-md bg-sky-500/25 px-2 py-0.5 text-[11px] font-bold text-sky-300" x-text="currentMachineMode.rpm"></span>
                     <span class="rounded-md bg-cyan-500/20 px-2 py-0.5 text-[11px] font-bold text-cyan-200" x-text="currentMachineMode.temp"></span>
                   </div>
@@ -423,22 +458,25 @@
                 </div>
               </div>
 
-              <!-- Quick Rate Preview -->
-              <div class="mt-4 space-y-2.5">
-                <div class="flex items-center justify-between rounded-xl bg-white/5 px-3.5 py-2.5 border border-white/10">
-                  <span class="text-xs sm:text-sm font-medium text-slate-200">Cuci Reguler</span>
-                  <span class="font-heading text-sm font-extrabold text-sky-300">Rp 7.000<span class="text-xs font-normal text-slate-400">/kg</span></span>
-                </div>
-                <div class="flex items-center justify-between rounded-xl bg-white/5 px-3.5 py-2.5 border border-white/10">
-                  <span class="text-xs sm:text-sm font-medium text-slate-200">Express Kilat 6 Jam</span>
-                  <span class="font-heading text-sm font-extrabold text-sky-300">Rp 12.000<span class="text-xs font-normal text-slate-400">/kg</span></span>
-                </div>
+              <!-- Quick Rate Preview (Tersinkron Otomatis dengan layanan.sql) -->
+              <div class="mt-4 space-y-2">
+                <template x-for="srv in heroPreviewServices" :key="srv.id">
+                  <div class="flex items-center justify-between rounded-xl bg-white/5 px-3.5 py-2.5 border border-white/10 transition hover:bg-white/10">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs sm:text-sm font-medium text-slate-200" x-text="srv.name"></span>
+                      <span class="rounded-md bg-sky-500/20 px-1.5 py-0.5 text-[10px] font-bold text-sky-300" x-text="srv.duration"></span>
+                    </div>
+                    <span class="font-heading text-sm font-extrabold text-sky-300">
+                      <span x-text="formatRupiah(srv.price)"></span><span class="text-xs font-normal text-slate-400" x-text="'/' + srv.unit"></span>
+                    </span>
+                  </div>
+                </template>
               </div>
 
               <div class="mt-4 flex items-center justify-between pt-3 border-t border-white/15 text-xs text-slate-300">
                 <span>Layanan: <strong class="text-white" x-text="contact.serviceModeLabel">Drop-Off &amp; Ambil di Outlet</strong></span>
                 <a href="#services" class="font-semibold text-sky-300 hover:text-sky-200 underline underline-offset-4">
-                  Lihat 17 Layanan →
+                  Lihat <span x-text="services.length">17</span> Layanan →
                 </a>
               </div>
             </div>
@@ -450,13 +488,13 @@
     <!-- ==================================================================== -->
     <!-- INFINITE MARQUEE HIGHLIGHTS BAR                                      -->
     <!-- ==================================================================== -->
-    <div class="relative overflow-hidden border-y border-sky-200/70 bg-sky-600 py-3.5 text-white dark:border-sky-900 dark:bg-sky-950">
+    <div class="relative overflow-hidden border-y border-sky-200/70 bg-gradient-to-r from-sky-600 via-sky-500 to-cyan-600 py-3.5 text-white dark:border-sky-900 dark:from-sky-950 dark:via-slate-900 dark:to-sky-950">
       <div class="animate-marquee flex items-center gap-8">
         <template x-for="copy in [1, 2]" :key="copy">
           <div class="flex items-center gap-8 shrink-0">
             <template x-for="(text, idx) in marqueeHighlights" :key="copy + '-' + idx">
               <div class="flex items-center gap-3 text-xs sm:text-sm font-bold tracking-wide uppercase">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-cyan-200 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-cyan-200 shrink-0 animate-twinkle" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
                 </svg>
                 <span x-text="text"></span>
@@ -507,7 +545,7 @@
               Solusi Perawatan Pakaian Modern untuk Keluarga &amp; Profesional di Tangerang
             </h2>
             <p class="mt-5 text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-              Berdiri di jantung Kota Tangerang, <strong>Permana Laundry</strong> hadir menjawab kebutuhan pencucian pakaian yang tidak hanya bersih secara kasat mata, tetapi juga higienis, lembut di serat kain, dan selesai sesuai jadwal yang dijanjikan.
+              Berdiri di Kota Tangerang, <strong>Permana Laundry</strong> hadir menjawab kebutuhan pencucian pakaian yang tidak hanya bersih secara kasat mata, tetapi juga higienis, lembut di serat kain, dan selesai sesuai jadwal yang dijanjikan.
             </p>
             <p class="mt-4 text-base text-slate-600 dark:text-slate-300 leading-relaxed">
               Setiap pesanan diproses menggunakan mesin komersial berteknologi pengeringan penuh (bebas bau apek saat musim hujan), dipisahkan berdasarkan warna dan jenis bahan, serta dikemas rapi siap simpan di lemari Anda.
@@ -520,7 +558,7 @@
               </li>
               <li class="flex items-start gap-3 text-sm sm:text-base text-slate-700 dark:text-slate-200">
                 <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-sky-600 text-white text-xs font-bold">✓</span>
-                <span>Pilihan layanan fleksibel mulai dari kiloan harian, bedcover, jas, hingga express 6 jam.</span>
+                <span>Pilihan lengkap 17 layanan mulai dari kiloan, bulanan, satuan, setrika uap, bedcover, hingga kilat 6 jam.</span>
               </li>
               <li class="flex items-start gap-3 text-sm sm:text-base text-slate-700 dark:text-slate-200">
                 <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-sky-600 text-white text-xs font-bold">✓</span>
@@ -530,7 +568,7 @@
           </div>
         </div>
 
-        <!-- 3 Kartu Statistik dengan Animated Counter & Mouse Spotlight -->
+        <!-- 3 Kartu Statistik dengan Animated Counter & 3D Spotlight -->
         <div
           x-ref="statsContainer"
           class="mt-16 lg:mt-24 grid grid-cols-1 sm:grid-cols-3 gap-6"
@@ -539,7 +577,8 @@
             <div
               x-init="observeReveal($el, index * 110)"
               @mousemove="handleSpotlight($event)"
-              class="reveal-up spotlight-card group rounded-2xl border border-slate-200/80 bg-slate-50 p-7 text-center shadow-soft transition-all duration-300 hover:-translate-y-1.5 hover:border-sky-400 dark:border-slate-800 dark:bg-slate-950/70 dark:hover:border-sky-600"
+              @mouseleave="resetSpotlight($event)"
+              class="reveal-up spotlight-card group rounded-2xl border border-slate-200/80 bg-slate-50 p-7 text-center shadow-soft hover:border-sky-400 dark:border-slate-800 dark:bg-slate-950/70 dark:hover:border-sky-600"
             >
               <div class="font-heading text-4xl sm:text-5xl font-extrabold text-sky-600 dark:text-sky-400 transition-transform duration-300 group-hover:scale-105">
                 <span x-text="stat.current">0</span><span x-text="stat.suffix"></span>
@@ -550,7 +589,7 @@
           </template>
         </div>
 
-        <!-- Alur Pemesanan 4 Langkah -->
+        <!-- Alur Pemesanan 4 Langkah dengan Garis Penghubung -->
         <div class="mt-20 border-t border-slate-100 pt-16 dark:border-slate-800">
           <div class="text-center max-w-xl mx-auto">
             <span class="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">Cara Kerja Mudah</span>
@@ -559,44 +598,50 @@
             </h3>
           </div>
 
-          <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <template x-for="(item, idx) in processSteps" :key="item.step">
-              <div
-                x-init="observeReveal($el, idx * 100)"
-                @mousemove="handleSpotlight($event)"
-                class="reveal-up spotlight-card group relative rounded-2xl border border-slate-200/80 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-sky-300 hover:shadow-soft dark:border-slate-800 dark:bg-slate-950/60"
-              >
-                <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-sky-600 font-heading text-sm font-extrabold text-white shadow-md shadow-sky-600/20 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3" x-text="item.step"></span>
-                <h4 class="mt-4 font-heading text-base font-bold text-slate-900 dark:text-white" x-text="item.title"></h4>
-                <p class="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed" x-text="item.description"></p>
-              </div>
-            </template>
+          <div class="relative mt-10">
+            <!-- Connecting Gradient Line (Desktop) -->
+            <div aria-hidden="true" class="hidden lg:block absolute top-11 left-[12%] right-[12%] h-0.5 bg-gradient-to-r from-sky-200 via-sky-500 to-emerald-400 dark:from-sky-900 dark:via-sky-500 dark:to-emerald-500 opacity-60"></div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <template x-for="(item, idx) in processSteps" :key="item.step">
+                <div
+                  x-init="observeReveal($el, idx * 100)"
+                  @mousemove="handleSpotlight($event)"
+                  @mouseleave="resetSpotlight($event)"
+                  class="reveal-up spotlight-card group relative rounded-2xl border border-slate-200/80 bg-white p-6 hover:border-sky-300 hover:shadow-soft dark:border-slate-800 dark:bg-slate-950/60"
+                >
+                  <span class="relative z-10 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-sky-500 to-sky-700 font-heading text-sm font-extrabold text-white shadow-md shadow-sky-600/25 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6" x-text="item.step"></span>
+                  <h4 class="mt-4 font-heading text-base font-bold text-slate-900 dark:text-white" x-text="item.title"></h4>
+                  <p class="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed" x-text="item.description"></p>
+                </div>
+              </template>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ==================================================================== -->
-    <!-- 3. SERVICES SECTION (TAB FILTER + PENCARIAN + SPOTLIGHT CARDS)       -->
+    <!-- 3. SERVICES SECTION (TAB FILTER + PENCARIAN + 3D SPOTLIGHT CARDS)    -->
     <!-- ==================================================================== -->
     <section id="services" class="py-20 lg:py-28 bg-slate-50 bg-dot-pattern dark:bg-slate-950 transition-colors duration-300">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <!-- Section Header -->
         <div x-init="observeReveal($el, 0)" class="reveal-up mx-auto max-w-2xl text-center">
           <span class="inline-block rounded-lg bg-sky-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-sky-700 dark:bg-sky-950 dark:text-sky-400">
-            Daftar Layanan
+            Katalog Tarif Resmi
           </span>
           <h2 class="mt-3 font-heading text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
             Pilihan Layanan Sesuai Kebutuhan Anda
           </h2>
           <p class="mt-3 text-base text-slate-600 dark:text-slate-400">
-            Pilih kategori layanan atau ketik kata kunci di bawah untuk mengecek tarif dan estimasi pengerjaan.
+            Seluruh tarif dan durasi pengerjaan berikut terhubung langsung dengan sistem kasir outlet Permana Laundry.
           </p>
         </div>
 
         <!-- Tab Filter Kategori & Search Bar -->
-        <div class="mt-10 flex flex-col md:flex-row items-center justify-between gap-4">
-          <!-- Tabs -->
+        <div class="mt-10 flex flex-col lg:flex-row items-center justify-between gap-4">
+          <!-- Tabs dengan Jumlah Item -->
           <div class="flex flex-wrap items-center justify-center gap-2">
             <template x-for="cat in categories" :key="cat.id">
               <button
@@ -605,18 +650,26 @@
                 :class="activeCategory === cat.id && serviceSearch.trim() === ''
                   ? 'bg-sky-600 text-white shadow-md shadow-sky-600/25 border-sky-600 scale-[1.02]'
                   : 'bg-white text-slate-600 border-slate-200 hover:border-sky-300 hover:text-sky-600 dark:bg-slate-900 dark:text-slate-300 dark:border-slate-800 dark:hover:border-sky-700 dark:hover:text-sky-400'"
-                class="rounded-xl border px-4 py-2.5 text-sm font-semibold transition-all duration-200 focus:outline-none"
-                x-text="cat.name"
-              ></button>
+                class="inline-flex items-center gap-2 rounded-xl border px-3.5 py-2.5 text-xs sm:text-sm font-semibold transition-all duration-200 focus:outline-none"
+              >
+                <span x-text="cat.name"></span>
+                <span
+                  :class="activeCategory === cat.id && serviceSearch.trim() === ''
+                    ? 'bg-white/20 text-white'
+                    : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'"
+                  class="rounded-full px-2 py-0.5 text-[11px] font-bold"
+                  x-text="categoryCount(cat.id)"
+                ></span>
+              </button>
             </template>
           </div>
 
           <!-- Search Input -->
-          <div class="relative w-full md:w-72">
+          <div class="relative w-full lg:w-72">
             <input
               type="text"
               x-model="serviceSearch"
-              placeholder="Cari layanan (mis. Bedcover, 6 Jam)..."
+              placeholder="Cari layanan (mis. Kilat, Bedcover, Jas)..."
               aria-label="Cari layanan laundry"
               class="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-8 text-sm text-slate-800 shadow-sm transition focus:border-sky-600 focus:outline-none focus:ring-2 focus:ring-sky-500/20 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
             />
@@ -650,23 +703,27 @@
           </button>
         </div>
 
-        <!-- Grid Kartu Layanan dengan Interactive Spotlight -->
+        <!-- Grid Kartu Layanan dengan 3D Tilt & Interactive Spotlight -->
         <div x-show="filteredServices.length > 0" class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <template x-for="service in filteredServices" :key="service.id">
             <article
               @mousemove="handleSpotlight($event)"
-              class="spotlight-card group relative flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white/95 p-6 shadow-sm backdrop-blur-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-sky-400 hover:shadow-soft dark:border-slate-800 dark:bg-slate-900/95 dark:hover:border-sky-600"
+              @mouseleave="resetSpotlight($event)"
+              class="spotlight-card group relative flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white/95 p-6 shadow-sm backdrop-blur-sm hover:border-sky-400 hover:shadow-soft dark:border-slate-800 dark:bg-slate-900/95 dark:hover:border-sky-600"
             >
               <div>
                 <!-- Top Badges -->
                 <div class="flex items-center justify-between gap-2 mb-3">
-                  <span class="inline-flex items-center gap-1.5 rounded-full bg-sky-50 px-2.5 py-1 text-xs font-semibold text-sky-700 dark:bg-sky-950/90 dark:text-sky-300">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                      <circle cx="12" cy="12" r="10" />
-                      <polyline points="12 6 12 12 16 14" />
-                    </svg>
-                    <span x-text="service.duration"></span>
-                  </span>
+                  <div class="flex items-center gap-1.5">
+                    <span class="inline-flex items-center gap-1.5 rounded-full bg-sky-50 px-2.5 py-1 text-xs font-semibold text-sky-700 dark:bg-sky-950/90 dark:text-sky-300">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10" />
+                        <polyline points="12 6 12 12 16 14" />
+                      </svg>
+                      <span x-text="service.duration"></span>
+                    </span>
+                    <span class="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-[10px] font-semibold text-slate-500 dark:bg-slate-800 dark:text-slate-400" x-text="'#' + service.kode"></span>
+                  </div>
 
                   <span
                     x-cloak
@@ -681,22 +738,33 @@
                 <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed" x-text="service.description"></p>
               </div>
 
-              <div class="mt-6 flex items-center justify-between border-t border-slate-100 pt-4 dark:border-slate-800">
+              <div class="mt-6 flex items-center justify-between gap-2 border-t border-slate-100 pt-4 dark:border-slate-800">
                 <div>
                   <span class="font-heading text-xl font-extrabold text-sky-600 dark:text-sky-400" x-text="formatRupiah(service.price)"></span>
                   <span class="text-xs font-medium text-slate-500 dark:text-slate-400" x-text="'/' + service.unit"></span>
                 </div>
 
-                <button
-                  type="button"
-                  @click="selectServiceForCalculator(service.id)"
-                  class="inline-flex items-center gap-1.5 rounded-xl bg-slate-100 px-3.5 py-2 text-xs font-semibold text-slate-700 transition-all duration-200 hover:bg-sky-600 hover:text-white dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-sky-600 dark:hover:text-white"
-                >
-                  <span>Hitung</span>
-                  <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                  </svg>
-                </button>
+                <div class="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    @click="quickAddService(service.id)"
+                    title="Langsung masukkan ke keranjang estimasi"
+                    class="inline-flex items-center gap-1 rounded-xl border border-sky-200 bg-sky-50/80 px-2.5 py-2 text-xs font-bold text-sky-700 transition-all duration-200 hover:bg-sky-600 hover:text-white hover:border-sky-600 dark:border-sky-800 dark:bg-sky-950/60 dark:text-sky-300 dark:hover:bg-sky-600 dark:hover:text-white"
+                  >
+                    <span>+ Tambah</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    @click="selectServiceForCalculator(service.id)"
+                    class="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-700 transition-all duration-200 hover:bg-slate-900 hover:text-white dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-white dark:hover:text-slate-900"
+                  >
+                    <span>Hitung</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                    </svg>
+                  </button>
+                </div>
               </div>
             </article>
           </template>
@@ -707,7 +775,7 @@
     <!-- ==================================================================== -->
     <!-- 4. KALKULATOR ESTIMASI HARGA MULTI-LAYANAN + QUICK BUNDLES           -->
     <!-- ==================================================================== -->
-    <section id="check-price" class="py-20 lg:py-28 bg-white dark:bg-slate-900 transition-colors duration-300">
+    <section id="check-price" class="py-20 lg:py-28 bg-white bg-grid-subtle dark:bg-slate-900 transition-colors duration-300">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <!-- Section Header -->
         <div x-init="observeReveal($el, 0)" class="reveal-up mx-auto max-w-2xl text-center">
@@ -718,7 +786,7 @@
             Kalkulator Estimasi Harga Laundry
           </h2>
           <p class="mt-3 text-base text-slate-600 dark:text-slate-400">
-            Gabungkan beberapa layanan sekaligus, pilih aroma parfum, dan kirim rincian pesanan ke WhatsApp sebelum datang ke outlet kami.
+            Gabungkan beberapa layanan sekaligus, cek estimasi waktu selesai, pilih aroma parfum, dan kirim rincian pesanan ke WhatsApp.
           </p>
 
           <!-- Quick Simulasi 1-Klik -->
@@ -728,7 +796,7 @@
               <button
                 type="button"
                 @click="applyQuickBundle(bundle)"
-                class="rounded-full border border-sky-200 bg-sky-50/80 px-3.5 py-1.5 text-xs font-semibold text-sky-700 transition hover:bg-sky-600 hover:text-white hover:border-sky-600 dark:border-sky-800 dark:bg-sky-950/60 dark:text-sky-300 dark:hover:bg-sky-600 dark:hover:text-white"
+                class="rounded-full border border-sky-200 bg-sky-50/80 px-3.5 py-1.5 text-xs font-semibold text-sky-700 transition hover:bg-sky-600 hover:text-white hover:border-sky-600 hover:-translate-y-0.5 dark:border-sky-800 dark:bg-sky-950/60 dark:text-sky-300 dark:hover:bg-sky-600 dark:hover:text-white"
                 x-text="bundle.label"
               ></button>
             </template>
@@ -738,31 +806,31 @@
         <!-- Calculator Container -->
         <div class="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <!-- Form Pemilihan Layanan (Kiri - 7 Kolom) -->
-          <div class="lg:col-span-7 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8 shadow-soft dark:border-slate-800 dark:bg-slate-950">
+          <div class="lg:col-span-7 rounded-3xl border border-slate-200 bg-slate-50/95 p-6 sm:p-8 shadow-soft backdrop-blur-sm dark:border-slate-800 dark:bg-slate-950/95">
             <h3 class="font-heading text-xl font-bold text-slate-900 dark:text-white">
               1. Tambah Layanan ke Daftar Estimasi
             </h3>
             <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
-              Anda bisa menggabungkan layanan kiloan, express, dan satuan dalam satu nota.
+              Anda bisa menggabungkan layanan kiloan, setrika uap, satuan, maupun bedcover dalam satu nota.
             </p>
 
             <form @submit.prevent="addToCart()" class="mt-6 space-y-5">
               <!-- Dropdown Layanan Dikelompokkan dengan Optgroup -->
               <div>
                 <label for="service-select" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">
-                  Jenis Layanan
+                  Jenis Layanan (<span x-text="services.length">17</span> Pilihan)
                 </label>
                 <select
                   id="service-select"
                   x-model="selectedServiceId"
                   class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3.5 text-sm font-medium text-slate-800 shadow-sm transition focus:border-sky-600 focus:outline-none focus:ring-2 focus:ring-sky-500/25 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                 >
-                  <template x-for="cat in categories" :key="cat.id">
+                  <template x-for="cat in filterableCategories" :key="cat.id">
                     <optgroup :label="cat.name">
                       <template x-for="srv in servicesByCategory(cat.id)" :key="srv.id">
                         <option
                           :value="srv.id"
-                          x-text="`${srv.name} — ${formatRupiah(srv.price)}/${srv.unit}`"
+                          x-text="`${srv.name} (${srv.duration}) — ${formatRupiah(srv.price)}/${srv.unit}`"
                         ></option>
                       </template>
                     </optgroup>
@@ -770,21 +838,55 @@
                 </select>
               </div>
 
-              <!-- Input Berat / Jumlah Dinamis + Tombol Tambah -->
+              <!-- Live Preview Info Layanan Terpilih -->
+              <div
+                x-show="selectedService"
+                class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-sky-200/80 bg-white px-4 py-3 text-xs dark:border-sky-900/60 dark:bg-slate-900/90"
+              >
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="rounded-md bg-sky-100 px-2 py-0.5 font-mono font-bold text-sky-700 dark:bg-sky-950 dark:text-sky-300" x-text="'#' + selectedService.kode"></span>
+                  <span class="text-slate-500 dark:text-slate-400">Durasi: <strong class="text-slate-800 dark:text-slate-200" x-text="`${selectedService.duration} (${selectedService.durasi_jam} Jam)`"></strong></span>
+                  <span class="text-slate-300 dark:text-slate-700">•</span>
+                  <span class="text-slate-500 dark:text-slate-400">Hitungan: <strong class="uppercase text-slate-800 dark:text-slate-200" x-text="selectedService.tipe_hitungan"></strong></span>
+                </div>
+                <div class="text-right">
+                  <span class="text-slate-500 dark:text-slate-400">Subtotal: </span>
+                  <span class="font-heading text-sm font-extrabold text-sky-600 dark:text-sky-400" x-text="formatRupiah(selectedServiceSubtotal)"></span>
+                </div>
+              </div>
+
+              <!-- Input Berat / Jumlah Dinamis + Quick Preset + Tombol Tambah -->
               <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-end">
                 <div class="sm:col-span-7">
-                  <label for="service-qty" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">
-                    <span x-text="dynamicQtyLabel">Berat (kg)</span>
-                  </label>
+                  <div class="flex items-center justify-between mb-2">
+                    <label for="service-qty" class="block text-sm font-semibold text-slate-700 dark:text-slate-200">
+                      <span x-text="dynamicQtyLabel">Berat (kg)</span>
+                    </label>
+                    <!-- Quick Preset Chips -->
+                    <div class="flex items-center gap-1">
+                      <template x-for="preset in quickQtyPresets" :key="preset">
+                        <button
+                          type="button"
+                          @click="inputQty = preset"
+                          :class="parseFloat(inputQty) === preset
+                            ? 'bg-sky-600 text-white border-sky-600'
+                            : 'bg-white text-slate-600 border-slate-200 hover:border-sky-400 dark:bg-slate-900 dark:text-slate-300 dark:border-slate-700'"
+                          class="rounded-md border px-2 py-0.5 text-[11px] font-bold transition"
+                          x-text="preset + (selectedService.unit === 'pcs' ? ' pcs' : ' kg')"
+                        ></button>
+                      </template>
+                    </div>
+                  </div>
+
                   <div class="relative">
                     <input
                       id="service-qty"
                       type="number"
                       x-model="inputQty"
-                      min="0.5"
-                      step="0.5"
+                      :min="selectedService && selectedService.unit === 'pcs' ? '1' : '0.5'"
+                      :step="selectedService && selectedService.unit === 'pcs' ? '1' : '0.5'"
                       required
-                      placeholder="Contoh: 2.5"
+                      placeholder="Contoh: 3"
                       class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3.5 pr-14 text-sm font-semibold text-slate-900 shadow-sm transition focus:border-sky-600 focus:outline-none focus:ring-2 focus:ring-sky-500/25 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
                     />
                     <span
@@ -800,7 +902,7 @@
                     class="btn-shimmer flex w-full items-center justify-center gap-2 rounded-xl bg-sky-600 px-5 py-3.5 text-sm font-bold text-white shadow-md shadow-sky-600/25 transition hover:bg-sky-700 active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-sky-500 focus:ring-offset-2 dark:focus:ring-offset-slate-950"
                   >
                     <span class="text-base leading-none">+</span>
-                    <span>Tambah</span>
+                    <span>Tambah ke Daftar</span>
                   </button>
                 </div>
               </div>
@@ -895,7 +997,7 @@
               </div>
               <p class="mt-3 text-sm font-semibold text-slate-700 dark:text-slate-300">Belum ada layanan dipilih</p>
               <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                Pilih layanan di samping lalu klik <strong>+ Tambah</strong> atau gunakan tombol simulasi cepat di atas.
+                Pilih layanan di samping lalu klik <strong>+ Tambah ke Daftar</strong> atau gunakan tombol simulasi cepat di atas.
               </p>
             </div>
 
@@ -904,7 +1006,10 @@
               <template x-for="item in cart" :key="item.id">
                 <li class="py-3.5 flex items-center justify-between gap-3 transition-all duration-200">
                   <div class="min-w-0 flex-1">
-                    <p class="text-sm font-bold text-slate-900 dark:text-white truncate" x-text="item.name"></p>
+                    <div class="flex items-center gap-1.5">
+                      <p class="text-sm font-bold text-slate-900 dark:text-white truncate" x-text="item.name"></p>
+                      <span class="shrink-0 rounded bg-sky-50 px-1.5 py-0.5 text-[10px] font-semibold text-sky-700 dark:bg-sky-950 dark:text-sky-300" x-text="item.duration"></span>
+                    </div>
                     <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                       <span x-text="`${item.qty} ${item.unit}`"></span>
                       <span> × </span>
@@ -945,10 +1050,14 @@
             </ul>
 
             <!-- Total Estimasi Real-time dengan Pulse Highlight -->
-            <div class="mt-6 rounded-2xl bg-gradient-to-br from-slate-50 to-sky-50/60 p-4 border border-sky-200/70 dark:from-slate-900 dark:to-sky-950/30 dark:border-slate-800">
-              <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-2">
+            <div class="mt-6 rounded-2xl bg-gradient-to-br from-slate-50 to-sky-50/70 p-4 border border-sky-200/70 dark:from-slate-900 dark:to-sky-950/30 dark:border-slate-800">
+              <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-1.5">
                 <span>Parfum: <strong class="text-slate-700 dark:text-slate-200" x-text="selectedParfum.split(' (')[0]"></strong></span>
                 <span class="font-medium text-sky-700 dark:text-sky-400">Drop-Off Outlet</span>
+              </div>
+              <div x-show="cart.length > 0" class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-2">
+                <span>Estimasi Selesai:</span>
+                <strong class="text-slate-700 dark:text-slate-200" x-text="maxEstimatedDuration"></strong>
               </div>
               <div class="flex items-center justify-between border-t border-slate-200/70 pt-2.5 dark:border-slate-800">
                 <span class="text-sm font-semibold text-slate-700 dark:text-slate-200">Total Estimasi Harga</span>
@@ -960,8 +1069,8 @@
               </div>
             </div>
 
-            <!-- Tombol Kirim & Konfirmasi via WhatsApp -->
-            <div class="mt-5">
+            <!-- Tombol Kirim & Konfirmasi via WhatsApp + Salin Rincian -->
+            <div class="mt-5 space-y-2.5">
               <a
                 :href="whatsappCheckoutUrl"
                 :target="cart.length > 0 ? '_blank' : '_self'"
@@ -977,6 +1086,16 @@
                 </svg>
                 <span>Konfirmasi Pesanan via WhatsApp</span>
               </a>
+
+              <button
+                x-cloak
+                x-show="cart.length > 0"
+                type="button"
+                @click="copyEstimateToClipboard()"
+                class="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-semibold text-slate-700 transition hover:border-sky-300 hover:bg-sky-50 hover:text-sky-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-sky-700 dark:hover:text-sky-400"
+              >
+                <span x-text="copySuccess ? '✓ Rincian Tersalin!' : 'Salin Rincian Estimasi'"></span>
+              </button>
             </div>
           </div>
         </div>
@@ -984,7 +1103,7 @@
     </section>
 
     <!-- ==================================================================== -->
-    <!-- 5. TESTIMONI PELANGGAN & FAQ ACCORDION                               -->
+    <!-- 5. TESTIMONI PELANGGAN & SMOOTH FAQ ACCORDION                        -->
     <!-- ==================================================================== -->
     <section id="testimoni" class="py-20 lg:py-28 bg-slate-50 dark:bg-slate-950 transition-colors duration-300">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -1001,13 +1120,14 @@
           </p>
         </div>
 
-        <!-- Grid 3 Kolom Ulasan dengan Spotlight -->
+        <!-- Grid 3 Kolom Ulasan dengan 3D Spotlight -->
         <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
           <template x-for="(item, idx) in testimonials" :key="item.id">
             <article
               x-init="observeReveal($el, idx * 110)"
               @mousemove="handleSpotlight($event)"
-              class="reveal-up spotlight-card flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-sky-300 hover:shadow-soft dark:border-slate-800 dark:bg-slate-900 dark:hover:border-sky-800"
+              @mouseleave="resetSpotlight($event)"
+              class="reveal-up spotlight-card flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-7 shadow-sm hover:border-sky-300 hover:shadow-soft dark:border-slate-800 dark:bg-slate-900 dark:hover:border-sky-800"
             >
               <div>
                 <div class="flex items-center justify-between gap-2">
@@ -1041,7 +1161,7 @@
           </template>
         </div>
 
-        <!-- FAQ Accordion -->
+        <!-- Smooth FAQ Accordion -->
         <div x-init="observeReveal($el, 80)" class="reveal-up mt-20 mx-auto max-w-3xl">
           <div class="text-center mb-8">
             <span class="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">Pertanyaan Umum</span>
@@ -1073,14 +1193,14 @@
                   </svg>
                 </button>
                 <div
-                  x-cloak
-                  x-show="openFaqIndex === index"
-                  x-transition:enter="transition ease-out duration-200"
-                  x-transition:enter-start="opacity-0 -translate-y-1"
-                  x-transition:enter-end="opacity-100 translate-y-0"
-                  class="border-t border-slate-100 px-6 py-4 text-sm text-slate-600 dark:border-slate-800 dark:text-slate-300 leading-relaxed"
+                  :class="openFaqIndex === index ? 'is-open' : ''"
+                  class="accordion-content"
                 >
-                  <p x-text="faq.answer"></p>
+                  <div class="accordion-inner">
+                    <div class="border-t border-slate-100 px-6 py-4 text-sm text-slate-600 dark:border-slate-800 dark:text-slate-300 leading-relaxed">
+                      <p x-text="faq.answer"></p>
+                    </div>
+                  </div>
                 </div>
               </div>
             </template>

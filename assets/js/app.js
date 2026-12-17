@@ -1,206 +1,332 @@
 /**
  * ============================================================================
  * KONFIGURASI UTAMA PERMANA LAUNDRY
- * Edit bagian ini untuk menyesuaikan nomor WhatsApp, alamat, tarif, & konten.
+ * Data layanan disinkronkan langsung dengan tabel `layanan` (layanan.sql /
+ * database `usi8f6j1_dbkasirlaundry1`).
  * ============================================================================
  */
 const PERMANA_CONFIG = {
   contact: {
     businessName: 'Permana Laundry',
-    whatsappNumber: '6289691502028', // Gunakan kode negara 62 tanpa tanda +
+    whatsappNumber: '6289691502028',
     whatsappDisplay: '0896-9150-2028',
     email: 'permanalaundry@gmail.com',
-    address: 'Jl. Pesantren I No.52, RT.002/RW.007, Kreo Selatan, Kec. Larangan, Kota Tangerang, Banten 15156',
+    address:
+      'Jl. Pesantren I No.52, RT.002/RW.007, Kreo Selatan, Kec. Larangan, Kota Tangerang, Banten 15156',
     operationalHours: 'Senin – Minggu: 11.00 – 00.00 WIB',
     serviceModeLabel: 'Drop-Off & Ambil di Outlet',
     mapsEmbedUrl:
-      'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7932.360550585235!2d106.73899692207634!3d-6.239955600911147!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f101d108bbef%3A0xebab601b5e57cbb4!2sPermana%20Laundry!5e0!3m2!1sid!2sid!4v1795077276826!5m2!1sid!2sid" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin',
+      'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7932.360550585235!2d106.73899692207634!3d-6.239955600911147!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f101d108bbef%3A0xebab601b5e57cbb4!2sPermana%20Laundry!5e0!3m2!1sid!2sid!4v1795077276826!5m2!1sid!2sid',
   },
 
   categories: [
-    { id: 'kiloan', name: 'Laundry Kiloan' },
-    { id: 'express', name: 'Express & Kilat' },
-    { id: 'satuan', name: 'Satuan & Bedcover' },
-    { id: 'setrika', name: 'Setrika Uap Saja' },
+    { id: 'all', name: 'Semua Layanan' },
+    { id: 'kiloan', name: 'Laundry Kiloan & Paket' },
+    { id: 'setrika', name: 'Setrika Uap' },
+    { id: 'satuan', name: 'Cuci Satuan & Apparel' },
+    { id: 'bedcover', name: 'Bedcover & Linen' },
   ],
 
+  /**
+   * 17 Layanan Aktif — Sinkron 100% dengan `layanan.sql`
+   * Kolom SQL: id, kode, nama, harga_per_kg, durasi_jam, tipe_hitungan, label_durasi, aktif
+   */
   services: [
-    // --- Kategori: Kiloan ---
+    // --- Kategori: Laundry Kiloan & Paket ---
     {
-      id: 'cuci-komplit-reguler',
+      sqlId: 1,
+      id: 'reguler',
+      kode: 'reguler',
       categoryId: 'kiloan',
-      name: 'Cuci Komplit Reguler',
+      name: 'Cuci Reguler',
       price: 7000,
+      durasi_jam: 72,
+      tipe_hitungan: 'kilo',
       unit: 'kg',
-      duration: '2–3 Hari',
+      duration: '3 Hari',
+      aktif: 1,
+      defaultQty: 3,
       badge: 'Terlaris',
-      description: 'Cuci higienis 1 mesin 1 pelanggan, pengeringan penuh 100%, setrika uap rapi, parfum pilihan, dan lipat kemasan.',
+      description:
+        'Layanan cuci komplit standar (cuci higienis 1 mesin 1 pelanggan, pengeringan 100%, setrika uap rapi, parfum pilihan, dan lipat kemasan).',
     },
     {
-      id: 'cuci-komplit-1hari',
+      sqlId: 4,
+      id: '2day',
+      kode: '2day',
       categoryId: 'kiloan',
-      name: 'Cuci Komplit 1 Hari',
-      price: 9000,
+      name: 'Cuci 2 Day',
+      price: 8000,
+      durasi_jam: 48,
+      tipe_hitungan: 'kilo',
       unit: 'kg',
-      duration: '24 Jam',
-      badge: 'Favorit',
-      description: 'Solusi cuci + kering + setrika uap selesai dalam 24 jam dengan standar kebersihan dan keharuman premium.',
+      duration: '2 Hari',
+      aktif: 1,
+      defaultQty: 3,
+      badge: '2 Hari',
+      description:
+        'Pilihan pas di antara reguler dan express. Cucian bersih, kering penuh mesin dryer, dan setrika uap rapi selesai dalam 48 jam.',
     },
     {
-      id: 'cuci-kering-lipat',
+      sqlId: 2,
+      id: 'express',
+      kode: 'express',
       categoryId: 'kiloan',
-      name: 'Cuci Kering Lipat',
-      price: 5500,
-      unit: 'kg',
-      duration: '1–2 Hari',
-      badge: null,
-      description: 'Cocok untuk pakaian santai harian dan kaos. Dicuci bersih, dikeringkan mesin hingga bebas lembap, lalu dilipat rapi.',
-    },
-    {
-      id: 'cuci-pakaian-bayi',
-      categoryId: 'kiloan',
-      name: 'Cuci Komplit Pakaian Bayi',
+      name: 'Cuci Express',
       price: 10000,
+      durasi_jam: 24,
+      tipe_hitungan: 'kilo',
       unit: 'kg',
-      duration: '1–2 Hari',
-      badge: 'Hypoallergenic',
-      description: 'Menggunakan deterjen khusus bayi bebas iritasi, bilas ekstra bersih, dan sterilisasi suhu hangat.',
+      duration: '1 Hari',
+      aktif: 1,
+      defaultQty: 3,
+      badge: 'Favorit',
+      description:
+        'Solusi cuci + kering + setrika uap selesai dalam 1 hari (24 jam) dengan standar kebersihan dan keharuman premium.',
     },
-
-    // --- Kategori: Express & Kilat ---
     {
-      id: 'express-6-jam',
-      categoryId: 'express',
-      name: 'Express Kilat 6 Jam',
-      price: 15000,
+      sqlId: 3,
+      id: 'kilat',
+      kode: 'kilat',
+      categoryId: 'kiloan',
+      name: 'Cuci Kilat',
+      price: 14000,
+      durasi_jam: 6,
+      tipe_hitungan: 'kilo',
       unit: 'kg',
       duration: '6 Jam',
+      aktif: 1,
+      defaultQty: 2,
+      badge: 'Super Kilat',
+      description:
+        'Prioritas mesin cuci dan pengering khusus untuk kebutuhan mendesak. Pakaian dicuci, disetrika uap, dan siap diambil dalam 6 jam.',
+    },
+    {
+      sqlId: 9,
+      id: 'bulanan',
+      kode: 'bulanan',
+      categoryId: 'kiloan',
+      name: 'Bulanan',
+      price: 250000,
+      durasi_jam: 72,
+      tipe_hitungan: 'kilo',
+      unit: 'kg',
+      duration: '3 Hari',
+      aktif: 1,
+      defaultQty: 1,
+      badge: 'Paket Bulanan',
+      description:
+        'Paket langganan laundry bulanan lebih hemat dan praktis untuk kebutuhan rutin keluarga maupun anak kost dengan estimasi pengerjaan 3 hari.',
+    },
+
+    // --- Kategori: Setrika Uap ---
+    {
+      sqlId: 6,
+      id: 'setrika',
+      kode: 'setrika',
+      categoryId: 'setrika',
+      name: 'Setrika Reguler',
+      price: 6000,
+      durasi_jam: 72,
+      tipe_hitungan: 'kilo',
+      unit: 'kg',
+      duration: '3 Hari',
+      aktif: 1,
+      defaultQty: 3,
+      badge: 'Hemat',
+      description:
+        'Khusus pakaian yang sudah dicuci di rumah. Disetrika licin menggunakan boiler uap anti gosong lengkap dengan parfum pilihan (3 hari).',
+    },
+    {
+      sqlId: 7,
+      id: 'setrika-e',
+      kode: 'setrika-e',
+      categoryId: 'setrika',
+      name: 'Setrika Express',
+      price: 8000,
+      durasi_jam: 24,
+      tipe_hitungan: 'kilo',
+      unit: 'kg',
+      duration: '1 Hari',
+      aktif: 1,
+      defaultQty: 3,
+      badge: '1 Hari',
+      description:
+        'Layanan setrika uap cepat selesai dalam 24 jam. Cocok untuk tumpukan kemeja dan pakaian kerja agar siap dipakai esok hari.',
+    },
+    {
+      sqlId: 8,
+      id: 'setrika-k',
+      kode: 'setrika-k',
+      categoryId: 'setrika',
+      name: 'Setrika Kilat',
+      price: 10000,
+      durasi_jam: 6,
+      tipe_hitungan: 'kilo',
+      unit: 'kg',
+      duration: '6 Jam',
+      aktif: 1,
+      defaultQty: 2,
       badge: 'Kilat',
-      description: 'Prioritas mesin cuci dan pengering khusus. Pakaian dicuci, disetrika uap, dan siap diambil dalam 6 jam.',
-    },
-    {
-      id: 'express-3-jam',
-      categoryId: 'express',
-      name: 'Super Express 3 Jam',
-      price: 20000,
-      unit: 'kg',
-      duration: '3 Jam',
-      badge: 'Super Cepat',
-      description: 'Layanan darurat untuk kebutuhan mendesak. Langsung diproses saat itu juga tanpa antre.',
-    },
-    {
-      id: 'express-satuan-sameday',
-      categoryId: 'express',
-      name: 'Express Satuan Same-Day',
-      price: 25000,
-      unit: 'pcs',
-      duration: '6 Jam',
-      badge: null,
-      description: 'Perawatan cepat untuk kemeja kerja, celana bahan, atau seragam yang dibutuhkan di hari yang sama.',
+      description:
+        'Layanan setrika uap prioritas selesai dalam 6 jam, pakaian licin presisi dan siap langsung masuk lemari.',
     },
 
-    // --- Kategori: Satuan & Bedcover ---
+    // --- Kategori: Cuci Satuan & Apparel ---
     {
-      id: 'bedcover-single',
+      sqlId: 5,
+      id: 'satuan',
+      kode: 'satuan',
       categoryId: 'satuan',
-      name: 'Bedcover Single / Twin',
-      price: 22000,
-      unit: 'pcs',
-      duration: '2–3 Hari',
-      badge: null,
-      description: 'Pencucian tabung besar agar dakron tidak menggumpal, dikeringkan sempurna, dan dikemas tas plastik resleting.',
-    },
-    {
-      id: 'bedcover-king',
-      categoryId: 'satuan',
-      name: 'Bedcover Queen / King',
-      price: 30000,
-      unit: 'pcs',
-      duration: '2–3 Hari',
-      badge: 'Terlaris',
-      description: 'Perawatan menyeluruh untuk bedcover ukuran besar agar kembali mengembang, bebas tungau, dan wangi segar.',
-    },
-    {
-      id: 'sprei-set',
-      categoryId: 'satuan',
-      name: 'Sprei Set + Sarung Bantal',
-      price: 15000,
-      unit: 'pcs',
-      duration: '2 Hari',
-      badge: null,
-      description: 'Cuci dan setrika uap licin untuk 1 set sprei beserta sarung bantal dan guling.',
-    },
-    {
-      id: 'selimut-tebal',
-      categoryId: 'satuan',
-      name: 'Selimut Tebal / Quilt',
-      price: 18000,
-      unit: 'pcs',
-      duration: '2 Hari',
-      badge: null,
-      description: 'Pencucian lembut menjaga kelembutan bulu atau serat selimut tanpa merusak tekstur kain.',
-    },
-    {
-      id: 'jas-blazer',
-      categoryId: 'satuan',
-      name: 'Jas / Blazer Formal',
-      price: 25000,
-      unit: 'pcs',
-      duration: '2–3 Hari',
-      badge: null,
-      description: 'Teknik pencucian khusus menjaga struktur bahu dan kerah jas, di-finishing setrika uap dan hanger.',
-    },
-    {
-      id: 'gaun-kebaya',
-      categoryId: 'satuan',
-      name: 'Gaun Pesta / Kebaya',
-      price: 35000,
+      name: 'Cuci Satuan',
+      price: 10000,
+      durasi_jam: 72,
+      tipe_hitungan: 'satuan',
       unit: 'pcs',
       duration: '3 Hari',
-      badge: 'Delicate Care',
-      description: 'Penanganan manual lembut untuk bahan brokat, payet, atau sutra agar tetap awet dan berkilau.',
+      aktif: 1,
+      defaultQty: 1,
+      badge: null,
+      description:
+        'Perawatan satuan per potong untuk item pakaian khusus yang membutuhkan perhatian ekstra agar warna dan bentuk tetap terjaga.',
     },
     {
-      id: 'boneka-bantal',
+      sqlId: 12,
+      id: 'jas',
+      kode: 'jas',
       categoryId: 'satuan',
-      name: 'Boneka / Bantal Kepala',
-      price: 15000,
+      name: 'Blazer Jas',
+      price: 25000,
+      durasi_jam: 72,
+      tipe_hitungan: 'satuan',
       unit: 'pcs',
-      duration: '2–3 Hari',
-      badge: null,
-      description: 'Membersihkan debu dan noda hingga ke bagian dalam isian silikon/dakron serta pengeringan higienis.',
+      duration: '3 Hari',
+      aktif: 1,
+      defaultQty: 1,
+      badge: 'Formal Care',
+      description:
+        'Teknik pencucian khusus menjaga struktur bahu, lapisan dalam, dan kerah blazer/jas formal, di-finishing setrika uap dan hanger.',
     },
     {
-      id: 'sepatu-sneakers',
+      sqlId: 14,
+      id: 'handuk',
+      kode: 'handuk',
       categoryId: 'satuan',
-      name: 'Deep Clean Sepatu / Sneakers',
-      price: 30000,
+      name: 'Handuk Express',
+      price: 10000,
+      durasi_jam: 24,
+      tipe_hitungan: 'satuan',
       unit: 'pcs',
-      duration: '2–3 Hari',
-      badge: null,
-      description: 'Pembersihan detail bagian upper, midsole, insole, dan tali sepatu menggunakan cairan pembersih khusus.',
+      duration: '1 Hari',
+      aktif: 1,
+      defaultQty: 1,
+      badge: 'Express',
+      description:
+        'Pencucian antibakteri dan pengeringan penuh untuk handuk mandi agar kembali lembut, higienis, bebas apek dalam 1 hari.',
     },
 
-    // --- Kategori: Setrika Uap Saja ---
+    // --- Kategori: Bedcover & Linen ---
     {
-      id: 'setrika-reguler',
-      categoryId: 'setrika',
-      name: 'Setrika Uap Reguler',
-      price: 5000,
-      unit: 'kg',
-      duration: '1–2 Hari',
-      badge: 'Hemat',
-      description: 'Khusus pakaian yang sudah dicuci di rumah. Disetrika menggunakan boiler uap anti gosong + parfum.',
+      sqlId: 11,
+      id: 'seprai',
+      kode: 'seprai',
+      categoryId: 'bedcover',
+      name: 'Seprai Single',
+      price: 10000,
+      durasi_jam: 72,
+      tipe_hitungan: 'satuan',
+      unit: 'pcs',
+      duration: '3 Hari',
+      aktif: 1,
+      defaultQty: 1,
+      badge: null,
+      description:
+        'Cuci bersih dan setrika uap licin untuk seprai ukuran single agar tidur lebih nyaman dengan aroma segar.',
     },
     {
-      id: 'setrika-express',
-      categoryId: 'setrika',
-      name: 'Setrika Uap Express 6 Jam',
-      price: 9000,
-      unit: 'kg',
-      duration: '6 Jam',
+      sqlId: 13,
+      id: 'selimut',
+      kode: 'selimut',
+      categoryId: 'bedcover',
+      name: 'Selimut Express',
+      price: 20000,
+      durasi_jam: 24,
+      tipe_hitungan: 'satuan',
+      unit: 'pcs',
+      duration: '1 Hari',
+      aktif: 1,
+      defaultQty: 1,
+      badge: 'Express',
+      description:
+        'Pencucian lembut selesai 1 hari (24 jam) menjaga kelembutan bulu dan serat selimut tanpa merusak tekstur kain.',
+    },
+    {
+      sqlId: 16,
+      id: 'bedcover2',
+      kode: 'bedcover2',
+      categoryId: 'bedcover',
+      name: 'Bedcover 2',
+      price: 30000,
+      durasi_jam: 168,
+      tipe_hitungan: 'satuan',
+      unit: 'pcs',
+      duration: '1 Minggu',
+      aktif: 1,
+      defaultQty: 1,
       badge: null,
-      description: 'Layanan setrika uap kilat selesai 6 jam, pakaian licin rapi dan siap langsung masuk lemari.',
+      description:
+        'Perawatan pencucian tabung besar untuk bedcover ukuran medium/single agar dakron tidak menggumpal dan wangi menyeluruh.',
+    },
+    {
+      sqlId: 17,
+      id: 'bedcover3',
+      kode: 'bedcover3',
+      categoryId: 'bedcover',
+      name: 'Queen Bed',
+      price: 35000,
+      durasi_jam: 168,
+      tipe_hitungan: 'satuan',
+      unit: 'pcs',
+      duration: '1 Minggu',
+      aktif: 1,
+      defaultQty: 1,
+      badge: null,
+      description:
+        'Perawatan menyeluruh untuk bedcover ukuran Queen agar kembali mengembang empuk, higienis, dan bebas tungau.',
+    },
+    {
+      sqlId: 15,
+      id: 'bedcover1',
+      kode: 'bedcover1',
+      categoryId: 'bedcover',
+      name: 'King Bed',
+      price: 40000,
+      durasi_jam: 168,
+      tipe_hitungan: 'satuan',
+      unit: 'pcs',
+      duration: '1 Minggu',
+      aktif: 1,
+      defaultQty: 1,
+      badge: 'Terlaris',
+      description:
+        'Pencucian intensif kapasitas besar khusus bedcover ukuran King, dikeringkan sempurna dan dikemas plastik rapi.',
+    },
+    {
+      sqlId: 10,
+      id: 'bedcover',
+      kode: 'bedcover',
+      categoryId: 'bedcover',
+      name: 'Bedcover 1 Set',
+      price: 50000,
+      durasi_jam: 168,
+      tipe_hitungan: 'satuan',
+      unit: 'pcs',
+      duration: '1 Minggu',
+      aktif: 1,
+      defaultQty: 1,
+      badge: 'Komplit',
+      description:
+        'Paket lengkap perawatan bedcover beserta kelengkapan seprai dan sarung bantal dalam satu penanganan higienis.',
     },
   ],
 
@@ -216,18 +342,25 @@ const PERMANA_CONFIG = {
   quickBundles: [
     {
       label: 'Paket Anak Kost (3 kg)',
-      items: [{ serviceId: 'cuci-komplit-reguler', qty: 3 }],
+      items: [{ serviceId: 'reguler', qty: 3 }],
     },
     {
-      label: 'Keluarga + Bedcover',
+      label: 'Keluarga + King Bed',
       items: [
-        { serviceId: 'cuci-komplit-reguler', qty: 5 },
-        { serviceId: 'bedcover-king', qty: 1 },
+        { serviceId: 'reguler', qty: 5 },
+        { serviceId: 'bedcover1', qty: 1 },
       ],
     },
     {
-      label: 'Express Kerja (2 kg)',
-      items: [{ serviceId: 'express-6-jam', qty: 2 }],
+      label: 'Cuci Kilat 6 Jam (2 kg)',
+      items: [{ serviceId: 'kilat', qty: 2 }],
+    },
+    {
+      label: 'Kerja & Jas Formal',
+      items: [
+        { serviceId: 'express', qty: 2 },
+        { serviceId: 'jas', qty: 1 },
+      ],
     },
   ],
 
@@ -262,22 +395,26 @@ const PERMANA_CONFIG = {
     {
       step: '01',
       title: 'Antar ke Outlet',
-      description: 'Bawa pakaian kotor Anda ke outlet Permana Laundry atau konfirmasi dulu via WhatsApp.',
+      description:
+        'Bawa pakaian kotor Anda ke outlet Permana Laundry atau konfirmasi estimasi dulu via WhatsApp.',
     },
     {
       step: '02',
       title: 'Timbang & Sortir',
-      description: 'Pakaian ditimbang transparan di depan Anda dan dipisahkan berdasarkan warna serta jenis kain.',
+      description:
+        'Pakaian ditimbang transparan di depan Anda dan dipisahkan berdasarkan warna serta jenis kain.',
     },
     {
       step: '03',
       title: 'Cuci & Setrika Uap',
-      description: 'Diproses 1 mesin 1 pelanggan, dikeringkan penuh, lalu disetrika uap boiler anti gosong.',
+      description:
+        'Diproses 1 mesin 1 pelanggan, dikeringkan penuh, lalu disetrika uap boiler anti gosong.',
     },
     {
       step: '04',
       title: 'Siap Diambil',
-      description: 'Anda mendapat notifikasi saat pesanan selesai dan siap diambil dalam kemasan rapi & wangi.',
+      description:
+        'Anda mendapat notifikasi saat pesanan selesai dan siap diambil dalam kemasan rapi & wangi.',
     },
   ],
 
@@ -285,8 +422,9 @@ const PERMANA_CONFIG = {
     {
       id: 'testi-1',
       rating: 5,
-      serviceUsed: 'Cuci Komplit Reguler',
-      quote: 'Sudah langganan lebih dari setahun. Hasil lipatannya rapi banget, wanginya awet di lemari, dan belum pernah ada baju yang tertukar.',
+      serviceUsed: 'Cuci Reguler',
+      quote:
+        'Sudah langganan lebih dari setahun. Hasil lipatannya rapi banget, wanginya awet di lemari, dan belum pernah ada baju yang tertukar.',
       initials: 'AR',
       name: 'Andini Rahmawati',
       role: 'Karyawan Swasta — Tangerang',
@@ -294,39 +432,45 @@ const PERMANA_CONFIG = {
     {
       id: 'testi-2',
       rating: 5,
-      serviceUsed: 'Express Kilat 6 Jam',
-      quote: 'Penyelamat pas butuh kemeja kerja mendadak. Pagi taruh jam 8, jam 2 siang sudah beres, wangi, dan licin setrika uap.',
+      serviceUsed: 'Cuci Kilat (6 Jam)',
+      quote:
+        'Penyelamat pas butuh kemeja kerja mendadak. Pagi taruh jam 11, sore sudah beres, wangi, dan licin setrika uap.',
       initials: 'BP',
       name: 'Bima Pratama',
-      role: 'Warga Sukasari, Tangerang',
+      role: 'Warga Larangan, Tangerang',
     },
     {
       id: 'testi-3',
       rating: 5,
-      serviceUsed: 'Bedcover Queen / King',
-      quote: 'Bedcover ukuran king dicuci di sini hasilnya mengembang lagi dan bersih total. Dikemas pakai tas plastik rapi jadi gampang disimpan.',
+      serviceUsed: 'King Bed',
+      quote:
+        'Bedcover ukuran king dicuci di sini hasilnya mengembang lagi dan bersih total. Dikemas pakai plastik rapi jadi gampang disimpan.',
       initials: 'SN',
       name: 'Siti Nurhaliza',
-      role: 'Ibu Rumah Tangga — Cikokol',
+      role: 'Ibu Rumah Tangga — Kreo Selatan',
     },
   ],
 
   faqs: [
     {
       question: 'Apakah cucian saya dicampur dengan pakaian pelanggan lain?',
-      answer: 'Tidak pernah. Permana Laundry menerapkan standar 1 mesin cuci untuk 1 pelanggan (tidak dicampur), sehingga kebersihan lebih terjaga dan meminimalkan risiko pakaian tertukar atau kelunturan.',
+      answer:
+        'Tidak pernah. Permana Laundry menerapkan standar 1 mesin cuci untuk 1 pelanggan (tidak dicampur), sehingga kebersihan lebih terjaga dan meminimalkan risiko pakaian tertukar atau kelunturan.',
     },
     {
       question: 'Apakah tersedia layanan antar-jemput atau harus datang ke outlet?',
-      answer: 'Saat ini kami berfokus pada layanan Drop-Off & Ambil Langsung di outlet agar penimbangan digital dapat disaksikan secara transparan dan pesanan langsung diproses tanpa menunggu jadwal kurir.',
+      answer:
+        'Saat ini kami berfokus pada layanan Drop-Off & Ambil Langsung di outlet agar penimbangan digital dapat disaksikan secara transparan dan pesanan langsung diproses tanpa menunggu jadwal kurir.',
     },
     {
       question: 'Berapa minimal berat untuk layanan laundry kiloan?',
-      answer: 'Minimal pemesanan untuk layanan laundry kiloan dan setrika uap kiloan adalah 2 kg. Jika berat di bawah 2 kg, perhitungan akan mengikuti tarif minimum 2 kg.',
+      answer:
+        'Minimal pemesanan untuk layanan laundry kiloan dan setrika uap kiloan adalah 2 kg. Jika berat di bawah 2 kg, perhitungan akan mengikuti tarif minimum 2 kg.',
     },
     {
       question: 'Bagaimana jika hujan terus-menerus, apakah cucian tetap kering tepat waktu?',
-      answer: 'Ya, seluruh proses pengeringan di Permana Laundry menggunakan mesin pengering komersial (dryer) berkapasitas besar hingga kering 100%, sehingga pakaian tidak bergantung pada cuaca dan bebas bau apek.',
+      answer:
+        'Ya, seluruh proses pengeringan di Permana Laundry menggunakan mesin pengering komersial (dryer) berkapasitas besar hingga kering 100%, sehingga pakaian tidak bergantung pada cuaca dan bebas bau apek.',
     },
   ],
 };
@@ -347,6 +491,7 @@ function laundryApp() {
 
     // --- Hero Machine Simulator ---
     activeMachineMode: 'wash',
+    machineAutoTimer: null,
     heroMachineModes: [
       {
         id: 'wash',
@@ -377,8 +522,8 @@ function laundryApp() {
       'Timbangan Digital Akurat',
       'Setrika Uap Boiler Anti Gosong',
       'Pengeringan Penuh 100% Bebas Apek',
-      'Express Kilat 6 Jam',
-      'Air Tersaring UV Higienis',
+      'Cuci Kilat 6 Jam',
+      '17 Pilihan Layanan Lengkap',
     ],
 
     stats: PERMANA_CONFIG.stats.map((s) => ({ ...s })),
@@ -387,17 +532,20 @@ function laundryApp() {
 
     // --- Services & Filter ---
     categories: PERMANA_CONFIG.categories,
-    services: PERMANA_CONFIG.services,
-    activeCategory: 'kiloan',
+    services: PERMANA_CONFIG.services.filter((s) => s.aktif === 1),
+    activeCategory: 'all',
     serviceSearch: '',
 
     // --- Kalkulator Estimasi Harga ---
-    selectedServiceId: PERMANA_CONFIG.services[0].id,
+    selectedServiceId: 'reguler',
     inputQty: 3,
     cart: [],
     calculatorFeedback: '',
     feedbackTimer: null,
+    toastMessage: '',
+    toastTimer: null,
     pricePulse: false,
+    copySuccess: false,
     parfumOptions: PERMANA_CONFIG.parfumOptions,
     selectedParfum: PERMANA_CONFIG.parfumOptions[0],
     orderNote: '',
@@ -416,7 +564,8 @@ function laundryApp() {
         const scrollTop = window.scrollY || document.documentElement.scrollTop;
         const docHeight =
           document.documentElement.scrollHeight - document.documentElement.clientHeight;
-        this.scrollProgress = docHeight > 0 ? Math.min(100, Math.round((scrollTop / docHeight) * 100)) : 0;
+        this.scrollProgress =
+          docHeight > 0 ? Math.min(100, Math.round((scrollTop / docHeight) * 100)) : 0;
         this.showBackToTop = scrollTop > 450;
 
         const sectionIds = ['home', 'about', 'services', 'check-price', 'testimoni', 'contact'];
@@ -432,11 +581,14 @@ function laundryApp() {
       window.addEventListener('scroll', handleScroll, { passive: true });
       handleScroll();
 
-      // Sesuaikan default inputQty saat mengganti layanan kg <-> pcs
+      // Mulai siklus otomatis simulasi mesin cuci di Hero
+      this.startMachineAutoCycle();
+
+      // Sesuaikan default inputQty saat mengganti layanan
       this.$watch('selectedServiceId', () => {
         const srv = this.selectedService;
         if (srv) {
-          this.inputQty = srv.unit === 'pcs' ? 1 : 3;
+          this.inputQty = srv.defaultQty || (srv.unit === 'pcs' ? 1 : 3);
         }
       });
 
@@ -458,6 +610,21 @@ function laundryApp() {
       }
     },
 
+    // --- Hero Machine Simulator Controls ---
+    startMachineAutoCycle() {
+      if (this.machineAutoTimer) clearInterval(this.machineAutoTimer);
+      this.machineAutoTimer = setInterval(() => {
+        const ids = this.heroMachineModes.map((m) => m.id);
+        const nextIdx = (ids.indexOf(this.activeMachineMode) + 1) % ids.length;
+        this.activeMachineMode = ids[nextIdx];
+      }, 4500);
+    },
+
+    selectMachineMode(modeId) {
+      this.activeMachineMode = modeId;
+      this.startMachineAutoCycle();
+    },
+
     // --- Computed Getters ---
     get currentMachineMode() {
       return (
@@ -466,42 +633,75 @@ function laundryApp() {
       );
     },
 
+    get heroPreviewServices() {
+      const targetCodes = ['reguler', 'express', 'kilat'];
+      return targetCodes
+        .map((code) => this.services.find((s) => s.kode === code))
+        .filter(Boolean);
+    },
+
+    get filterableCategories() {
+      return this.categories.filter((c) => c.id !== 'all');
+    },
+
     get filteredServices() {
       const keyword = this.serviceSearch.trim().toLowerCase();
       if (keyword !== '') {
         return this.services.filter(
           (s) =>
             s.name.toLowerCase().includes(keyword) ||
+            s.kode.toLowerCase().includes(keyword) ||
             s.description.toLowerCase().includes(keyword) ||
             s.duration.toLowerCase().includes(keyword)
         );
+      }
+      if (this.activeCategory === 'all') {
+        return this.services;
       }
       return this.services.filter((s) => s.categoryId === this.activeCategory);
     },
 
     get selectedService() {
-      return (
-        this.services.find((s) => s.id === this.selectedServiceId) || this.services[0]
-      );
+      return this.services.find((s) => s.id === this.selectedServiceId) || this.services[0];
+    },
+
+    get selectedServiceSubtotal() {
+      const srv = this.selectedService;
+      const qty = parseFloat(this.inputQty);
+      if (!srv || isNaN(qty) || qty <= 0) return 0;
+      return srv.price * qty;
+    },
+
+    get quickQtyPresets() {
+      const srv = this.selectedService;
+      if (!srv) return [2, 3, 5];
+      if (srv.kode === 'bulanan' || srv.unit === 'pcs') {
+        return [1, 2, 3, 5];
+      }
+      return [2, 3, 5, 10];
     },
 
     get dynamicQtyLabel() {
-      return this.selectedService && this.selectedService.unit === 'pcs'
-        ? 'Jumlah Item (pcs)'
-        : 'Estimasi Berat (kg)';
+      const srv = this.selectedService;
+      if (!srv) return 'Estimasi Berat (kg)';
+      if (srv.kode === 'bulanan') return 'Jumlah Paket (kg / paket)';
+      return srv.unit === 'pcs' ? 'Jumlah Item (pcs)' : 'Estimasi Berat (kg)';
     },
 
     get totalEstimate() {
       return this.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
     },
 
-    get whatsappDirectUrl() {
-      const message = `Halo ${this.contact.businessName}, saya ingin bertanya mengenai layanan laundry di outlet.`;
-      return `https://wa.me/${this.contact.whatsappNumber}?text=${encodeURIComponent(message)}`;
+    get maxEstimatedDuration() {
+      if (this.cart.length === 0) return '-';
+      const longest = this.cart.reduce((prev, curr) =>
+        (curr.durasi_jam || 0) > (prev.durasi_jam || 0) ? curr : prev
+      );
+      return `${longest.duration} (${longest.durasi_jam} Jam)`;
     },
 
-    get whatsappCheckoutUrl() {
-      if (this.cart.length === 0) return '#check-price';
+    get formattedOrderSummaryText() {
+      if (this.cart.length === 0) return '';
 
       const itemLines = this.cart
         .map(
@@ -516,20 +716,31 @@ function laundryApp() {
         ? `\nCatatan Khusus: ${this.orderNote.trim()}`
         : '';
 
-      const message = [
+      return [
         `Halo *${this.contact.businessName}*, saya ingin konfirmasi estimasi pesanan laundry:`,
         '',
         '*Rincian Layanan:*',
         itemLines,
         '',
+        `Estimasi Selesai: Maks. ${this.maxEstimatedDuration}`,
         `Aroma Parfum: ${this.selectedParfum}`,
         `Metode: ${this.contact.serviceModeLabel}${noteLine}`,
         `*Total Estimasi: ${this.formatRupiah(this.totalEstimate)}*`,
         '',
         'Saya akan segera mengantar cucian ke outlet. Terima kasih!',
       ].join('\n');
+    },
 
+    get whatsappDirectUrl() {
+      const message = `Halo ${this.contact.businessName}, saya ingin bertanya mengenai layanan laundry di outlet.`;
       return `https://wa.me/${this.contact.whatsappNumber}?text=${encodeURIComponent(message)}`;
+    },
+
+    get whatsappCheckoutUrl() {
+      if (this.cart.length === 0) return '#check-price';
+      return `https://wa.me/${this.contact.whatsappNumber}?text=${encodeURIComponent(
+        this.formattedOrderSummaryText
+      )}`;
     },
 
     // --- Methods ---
@@ -541,6 +752,11 @@ function laundryApp() {
 
     scrollToTop() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+
+    categoryCount(catId) {
+      if (catId === 'all') return this.services.length;
+      return this.services.filter((s) => s.categoryId === catId).length;
     },
 
     servicesByCategory(catId) {
@@ -559,6 +775,30 @@ function laundryApp() {
       }
     },
 
+    quickAddService(serviceId) {
+      const srv = this.services.find((s) => s.id === serviceId);
+      if (!srv) return;
+      const qty = srv.defaultQty || (srv.unit === 'pcs' ? 1 : 3);
+      const existing = this.cart.find((item) => item.id === srv.id);
+      if (existing) {
+        existing.qty = Math.round((existing.qty + qty) * 10) / 10;
+      } else {
+        this.cart.push({
+          id: srv.id,
+          kode: srv.kode,
+          name: srv.name,
+          price: srv.price,
+          unit: srv.unit,
+          duration: srv.duration,
+          durasi_jam: srv.durasi_jam,
+          qty: Math.round(qty * 10) / 10,
+        });
+      }
+      this.selectedServiceId = srv.id;
+      this.triggerPricePulse();
+      this.showToast(`+ ${srv.name} (${qty} ${srv.unit}) masuk ke kalkulator!`);
+    },
+
     addToCart() {
       const service = this.selectedService;
       const qty = parseFloat(this.inputQty);
@@ -570,21 +810,25 @@ function laundryApp() {
       } else {
         this.cart.push({
           id: service.id,
+          kode: service.kode,
           name: service.name,
           price: service.price,
           unit: service.unit,
+          duration: service.duration,
+          durasi_jam: service.durasi_jam,
           qty: Math.round(qty * 10) / 10,
         });
       }
 
       this.triggerPricePulse();
       this.showFeedback(`✓ "${service.name}" (${qty} ${service.unit}) ditambahkan ke estimasi.`);
+      this.showToast(`✓ ${service.name} ditambahkan ke estimasi`);
     },
 
     incrementItem(id) {
       const item = this.cart.find((i) => i.id === id);
       if (!item) return;
-      const step = item.unit === 'pcs' ? 1 : 0.5;
+      const step = item.unit === 'pcs' || item.kode === 'bulanan' ? 1 : 0.5;
       item.qty = Math.round((item.qty + step) * 10) / 10;
       this.triggerPricePulse();
     },
@@ -592,7 +836,7 @@ function laundryApp() {
     decrementItem(id) {
       const item = this.cart.find((i) => i.id === id);
       if (!item) return;
-      const step = item.unit === 'pcs' ? 1 : 0.5;
+      const step = item.unit === 'pcs' || item.kode === 'bulanan' ? 1 : 0.5;
       const nextQty = Math.round((item.qty - step) * 10) / 10;
       if (nextQty <= 0) {
         this.removeFromCart(id);
@@ -610,6 +854,7 @@ function laundryApp() {
     clearCart() {
       this.cart = [];
       this.calculatorFeedback = '';
+      this.showToast('Daftar estimasi dikosongkan');
     },
 
     applyQuickBundle(bundle) {
@@ -619,9 +864,12 @@ function laundryApp() {
         if (srv) {
           newCart.push({
             id: srv.id,
+            kode: srv.kode,
             name: srv.name,
             price: srv.price,
             unit: srv.unit,
+            duration: srv.duration,
+            durasi_jam: srv.durasi_jam,
             qty: bItem.qty,
           });
         }
@@ -629,13 +877,28 @@ function laundryApp() {
       this.cart = newCart;
       this.triggerPricePulse();
       this.showFeedback(`✓ Simulasi "${bundle.label}" diterapkan.`);
+      this.showToast(`✓ Simulasi "${bundle.label}" aktif`);
+    },
+
+    async copyEstimateToClipboard() {
+      if (this.cart.length === 0) return;
+      try {
+        await navigator.clipboard.writeText(this.formattedOrderSummaryText);
+        this.copySuccess = true;
+        this.showToast('✓ Rincian estimasi berhasil disalin!');
+        setTimeout(() => {
+          this.copySuccess = false;
+        }, 2200);
+      } catch (err) {
+        this.showToast('Gagal menyalin teks ke clipboard');
+      }
     },
 
     triggerPricePulse() {
       this.pricePulse = true;
       setTimeout(() => {
         this.pricePulse = false;
-      }, 320);
+      }, 340);
     },
 
     showFeedback(text) {
@@ -644,6 +907,14 @@ function laundryApp() {
       this.feedbackTimer = setTimeout(() => {
         this.calculatorFeedback = '';
       }, 3200);
+    },
+
+    showToast(text) {
+      this.toastMessage = text;
+      if (this.toastTimer) clearTimeout(this.toastTimer);
+      this.toastTimer = setTimeout(() => {
+        this.toastMessage = '';
+      }, 2800);
     },
 
     animateStats() {
@@ -679,6 +950,9 @@ function laundryApp() {
             if (entry.isIntersecting) {
               el.classList.add('is-visible');
               observer.unobserve(el);
+              setTimeout(() => {
+                el.style.transitionDelay = '0ms';
+              }, delay + 750);
             }
           });
         },
@@ -693,8 +967,25 @@ function laundryApp() {
       const rect = card.getBoundingClientRect();
       const x = event.clientX - rect.left;
       const y = event.clientY - rect.top;
+
+      // Subtle 3D tilt angle (-3.5deg to +3.5deg)
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      const tiltX = ((y - centerY) / centerY) * -3.5;
+      const tiltY = ((x - centerX) / centerX) * 3.5;
+
       card.style.setProperty('--mouse-x', `${x}px`);
       card.style.setProperty('--mouse-y', `${y}px`);
+      card.style.setProperty('--tilt-x', `${tiltX.toFixed(2)}deg`);
+      card.style.setProperty('--tilt-y', `${tiltY.toFixed(2)}deg`);
+    },
+
+    resetSpotlight(event) {
+      const card = event.currentTarget;
+      card.style.setProperty('--tilt-x', '0deg');
+      card.style.setProperty('--tilt-y', '0deg');
     },
   };
 }
+
+window.laundryApp = laundryApp;
