@@ -19,6 +19,9 @@ const PERMANA_CONFIG = {
       'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7932.360550585235!2d106.73899692207634!3d-6.239955600911147!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f101d108bbef%3A0xebab601b5e57cbb4!2sPermana%20Laundry!5e0!3m2!1sid!2sid!4v1795077276826!5m2!1sid!2sid',
   },
 
+  // Minimal order khusus jika pesanan mengandung layanan kiloan / baju (tipe_hitungan: 'kilo')
+  minOrderKiloan: 20000,
+
   categories: [
     { id: 'all', name: 'Semua Layanan' },
     { id: 'kiloan', name: 'Laundry Kiloan & Paket' },
@@ -48,7 +51,7 @@ const PERMANA_CONFIG = {
       defaultQty: 3,
       badge: 'Terlaris',
       description:
-        'Layanan cuci komplit standar (cuci higienis 1 mesin 1 pelanggan, pengeringan 100%, setrika uap rapi, parfum pilihan, dan lipat kemasan).',
+        'Layanan cuci komplit standar (cuci higienis 1 mesin 1 pelanggan, pengeringan 100%, setrika uap rapi, dan lipat kemasan).',
     },
     {
       sqlId: 4,
@@ -82,7 +85,7 @@ const PERMANA_CONFIG = {
       defaultQty: 3,
       badge: 'Favorit',
       description:
-        'Solusi cuci + kering + setrika uap selesai dalam 1 hari (24 jam) dengan standar kebersihan dan keharuman premium.',
+        'Solusi cuci + kering + setrika uap selesai dalam 1 hari (24 jam) dengan standar kebersihan dan kerapian maksimal.',
     },
     {
       sqlId: 3,
@@ -132,10 +135,10 @@ const PERMANA_CONFIG = {
       unit: 'kg',
       duration: '3 Hari',
       aktif: 1,
-      defaultQty: 3,
+      defaultQty: 4,
       badge: 'Hemat',
       description:
-        'Khusus pakaian yang sudah dicuci di rumah. Disetrika licin menggunakan boiler uap anti gosong lengkap dengan parfum pilihan (3 hari).',
+        'Khusus pakaian yang sudah dicuci di rumah. Disetrika licin menggunakan boiler uap anti gosong dan dilipat rapi (3 hari).',
     },
     {
       sqlId: 7,
@@ -241,7 +244,7 @@ const PERMANA_CONFIG = {
       defaultQty: 1,
       badge: null,
       description:
-        'Cuci bersih dan setrika uap licin untuk seprai ukuran single agar tidur lebih nyaman dengan aroma segar.',
+        'Cuci bersih dan setrika uap licin untuk seprai ukuran single agar tidur lebih nyaman dan segar.',
     },
     {
       sqlId: 13,
@@ -275,7 +278,7 @@ const PERMANA_CONFIG = {
       defaultQty: 1,
       badge: null,
       description:
-        'Perawatan pencucian tabung besar untuk bedcover ukuran medium/single agar dakron tidak menggumpal dan wangi menyeluruh.',
+        'Perawatan pencucian tabung besar untuk bedcover ukuran medium/single agar dakron tidak menggumpal dan bersih menyeluruh.',
     },
     {
       sqlId: 17,
@@ -328,15 +331,6 @@ const PERMANA_CONFIG = {
       description:
         'Paket lengkap perawatan bedcover beserta kelengkapan seprai dan sarung bantal dalam satu penanganan higienis.',
     },
-  ],
-
-  parfumOptions: [
-    'Sakura Blossom (Segar & Lembut)',
-    'Ocean Fresh (Bersih & Maskulin)',
-    'Downy Mystique (Elegan & Tahan Lama)',
-    'Lavender Calm (Menenangkan)',
-    'Baby Powder (Lembut & Hypoallergenic)',
-    'Tanpa Parfum (Unscented)',
   ],
 
   quickBundles: [
@@ -463,9 +457,9 @@ const PERMANA_CONFIG = {
         'Saat ini kami berfokus pada layanan Drop-Off & Ambil Langsung di outlet agar penimbangan digital dapat disaksikan secara transparan dan pesanan langsung diproses tanpa menunggu jadwal kurir.',
     },
     {
-      question: 'Berapa minimal berat untuk layanan laundry kiloan?',
+      question: 'Apakah ada minimal order untuk laundry di Permana Laundry?',
       answer:
-        'Minimal pemesanan untuk layanan laundry kiloan dan setrika uap kiloan adalah 2 kg. Jika berat di bawah 2 kg, perhitungan akan mengikuti tarif minimum 2 kg.',
+        'Untuk layanan laundry kiloan dan setrika uap kiloan (yang berhubungan dengan cucian baju), minimal order adalah Rp 20.000. Namun untuk layanan satuan seperti Cuci Satuan, Seprai Single, Handuk Express, Blazer Jas, Selimut, maupun Bedcover tetap bisa dipesan meski nominalnya di bawah Rp 20.000.',
     },
     {
       question: 'Bagaimana jika hujan terus-menerus, apakah cucian tetap kering tepat waktu?',
@@ -512,7 +506,7 @@ function laundryApp() {
         label: '3. Setrika Uap',
         rpm: 'Steam Boiler',
         temp: 'Uap Halus',
-        detail: 'Licin presisi tanpa risiko kain mengilap atau gosong + parfum pilihan.',
+        detail: 'Licin presisi tanpa risiko kain mengilap atau gosong, siap pakai.',
       },
     ],
 
@@ -536,7 +530,8 @@ function laundryApp() {
     activeCategory: 'all',
     serviceSearch: '',
 
-    // --- Kalkulator Estimasi Harga ---
+    // --- Kalkulator Estimasi Harga & Minimal Order ---
+    minOrderKiloan: PERMANA_CONFIG.minOrderKiloan,
     selectedServiceId: 'reguler',
     inputQty: 3,
     cart: [],
@@ -546,8 +541,6 @@ function laundryApp() {
     toastTimer: null,
     pricePulse: false,
     copySuccess: false,
-    parfumOptions: PERMANA_CONFIG.parfumOptions,
-    selectedParfum: PERMANA_CONFIG.parfumOptions[0],
     orderNote: '',
     quickBundles: PERMANA_CONFIG.quickBundles,
 
@@ -559,7 +552,6 @@ function laundryApp() {
 
     // --- Lifecycle Init ---
     init() {
-      // Pantau scroll untuk progress bar, tombol back-to-top, & active section
       const handleScroll = () => {
         const scrollTop = window.scrollY || document.documentElement.scrollTop;
         const docHeight =
@@ -581,10 +573,8 @@ function laundryApp() {
       window.addEventListener('scroll', handleScroll, { passive: true });
       handleScroll();
 
-      // Mulai siklus otomatis simulasi mesin cuci di Hero
       this.startMachineAutoCycle();
 
-      // Sesuaikan default inputQty saat mengganti layanan
       this.$watch('selectedServiceId', () => {
         const srv = this.selectedService;
         if (srv) {
@@ -592,7 +582,6 @@ function laundryApp() {
         }
       });
 
-      // Animasi counter statistik saat terlihat di layar
       if (this.$refs.statsContainer) {
         const statsObserver = new IntersectionObserver(
           (entries) => {
@@ -672,6 +661,19 @@ function laundryApp() {
       return srv.price * qty;
     },
 
+    // Validasi preview saat memilih layanan kiloan di bawah Rp 20.000
+    get isSelectedBelowMinOrder() {
+      const srv = this.selectedService;
+      if (!srv || srv.tipe_hitungan !== 'kilo') return false;
+      const subtotal = this.selectedServiceSubtotal;
+      return subtotal > 0 && subtotal < this.minOrderKiloan;
+    },
+
+    get selectedMinOrderShortage() {
+      if (!this.isSelectedBelowMinOrder) return 0;
+      return this.minOrderKiloan - this.selectedServiceSubtotal;
+    },
+
     get quickQtyPresets() {
       const srv = this.selectedService;
       if (!srv) return [2, 3, 5];
@@ -692,6 +694,30 @@ function laundryApp() {
       return this.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
     },
 
+    get hasKiloanItem() {
+      return this.cart.some((item) => item.tipe_hitungan === 'kilo');
+    },
+
+    get kiloanSubtotal() {
+      return this.cart
+        .filter((item) => item.tipe_hitungan === 'kilo')
+        .reduce((sum, item) => sum + item.price * item.qty, 0);
+    },
+
+    // Minimal Rp 20.000 aktif hanya jika ada layanan kiloan/baju dalam keranjang
+    get isBelowMinOrder() {
+      return (
+        this.cart.length > 0 &&
+        this.hasKiloanItem &&
+        this.totalEstimate < this.minOrderKiloan
+      );
+    },
+
+    get minOrderShortage() {
+      if (!this.isBelowMinOrder) return 0;
+      return this.minOrderKiloan - this.totalEstimate;
+    },
+
     get maxEstimatedDuration() {
       if (this.cart.length === 0) return '-';
       const longest = this.cart.reduce((prev, curr) =>
@@ -701,7 +727,7 @@ function laundryApp() {
     },
 
     get formattedOrderSummaryText() {
-      if (this.cart.length === 0) return '';
+      if (this.cart.length === 0 || this.isBelowMinOrder) return '';
 
       const itemLines = this.cart
         .map(
@@ -723,7 +749,6 @@ function laundryApp() {
         itemLines,
         '',
         `Estimasi Selesai: Maks. ${this.maxEstimatedDuration}`,
-        `Aroma Parfum: ${this.selectedParfum}`,
         `Metode: ${this.contact.serviceModeLabel}${noteLine}`,
         `*Total Estimasi: ${this.formatRupiah(this.totalEstimate)}*`,
         '',
@@ -737,7 +762,7 @@ function laundryApp() {
     },
 
     get whatsappCheckoutUrl() {
-      if (this.cart.length === 0) return '#check-price';
+      if (this.cart.length === 0 || this.isBelowMinOrder) return '#check-price';
       return `https://wa.me/${this.contact.whatsappNumber}?text=${encodeURIComponent(
         this.formattedOrderSummaryText
       )}`;
@@ -789,6 +814,7 @@ function laundryApp() {
           name: srv.name,
           price: srv.price,
           unit: srv.unit,
+          tipe_hitungan: srv.tipe_hitungan,
           duration: srv.duration,
           durasi_jam: srv.durasi_jam,
           qty: Math.round(qty * 10) / 10,
@@ -796,7 +822,16 @@ function laundryApp() {
       }
       this.selectedServiceId = srv.id;
       this.triggerPricePulse();
-      this.showToast(`+ ${srv.name} (${qty} ${srv.unit}) masuk ke kalkulator!`);
+
+      if (this.isBelowMinOrder) {
+        this.showToast(
+          `⚠️ Minimal order kiloan ${this.formatRupiah(
+            this.minOrderKiloan
+          )} (kurang ${this.formatRupiah(this.minOrderShortage)} lagi)`
+        );
+      } else {
+        this.showToast(`+ ${srv.name} (${qty} ${srv.unit}) masuk ke kalkulator!`);
+      }
     },
 
     addToCart() {
@@ -814,6 +849,7 @@ function laundryApp() {
           name: service.name,
           price: service.price,
           unit: service.unit,
+          tipe_hitungan: service.tipe_hitungan,
           duration: service.duration,
           durasi_jam: service.durasi_jam,
           qty: Math.round(qty * 10) / 10,
@@ -821,8 +857,24 @@ function laundryApp() {
       }
 
       this.triggerPricePulse();
-      this.showFeedback(`✓ "${service.name}" (${qty} ${service.unit}) ditambahkan ke estimasi.`);
-      this.showToast(`✓ ${service.name} ditambahkan ke estimasi`);
+
+      if (this.isBelowMinOrder) {
+        this.showFeedback(
+          `⚠️ "${service.name}" ditambahkan, tapi total belum mencapai minimal order ${this.formatRupiah(
+            this.minOrderKiloan
+          )} untuk layanan kiloan (kurang ${this.formatRupiah(
+            this.minOrderShortage
+          )} lagi). Tambah berat/layanan lain atau pilih Cuci Satuan.`
+        );
+        this.showToast(
+          `⚠️ Kurang ${this.formatRupiah(this.minOrderShortage)} lagi untuk minimal order`
+        );
+      } else {
+        this.showFeedback(
+          `✓ "${service.name}" (${qty} ${service.unit}) ditambahkan ke estimasi.`
+        );
+        this.showToast(`✓ ${service.name} ditambahkan ke estimasi`);
+      }
     },
 
     incrementItem(id) {
@@ -868,6 +920,7 @@ function laundryApp() {
             name: srv.name,
             price: srv.price,
             unit: srv.unit,
+            tipe_hitungan: srv.tipe_hitungan,
             duration: srv.duration,
             durasi_jam: srv.durasi_jam,
             qty: bItem.qty,
@@ -880,8 +933,38 @@ function laundryApp() {
       this.showToast(`✓ Simulasi "${bundle.label}" aktif`);
     },
 
+    handleCheckoutClick(event) {
+      if (this.cart.length === 0) {
+        if (event) event.preventDefault();
+        this.showToast('Silakan tambahkan layanan terlebih dahulu.');
+        return;
+      }
+      if (this.isBelowMinOrder) {
+        if (event) event.preventDefault();
+        this.showFeedback(
+          `⚠️ Pesanan belum bisa diproses karena layanan kiloan/baju memiliki minimal order ${this.formatRupiah(
+            this.minOrderKiloan
+          )} (kurang ${this.formatRupiah(this.minOrderShortage)} lagi).`
+        );
+        this.showToast(
+          `⚠️ Minimal order kiloan ${this.formatRupiah(this.minOrderKiloan)}`
+        );
+      }
+    },
+
     async copyEstimateToClipboard() {
       if (this.cart.length === 0) return;
+      if (this.isBelowMinOrder) {
+        this.showFeedback(
+          `⚠️ Belum bisa disalin: minimal order layanan kiloan adalah ${this.formatRupiah(
+            this.minOrderKiloan
+          )} (kurang ${this.formatRupiah(this.minOrderShortage)} lagi).`
+        );
+        this.showToast(
+          `⚠️ Minimal order kiloan ${this.formatRupiah(this.minOrderKiloan)}`
+        );
+        return;
+      }
       try {
         await navigator.clipboard.writeText(this.formattedOrderSummaryText);
         this.copySuccess = true;
@@ -906,7 +989,7 @@ function laundryApp() {
       if (this.feedbackTimer) clearTimeout(this.feedbackTimer);
       this.feedbackTimer = setTimeout(() => {
         this.calculatorFeedback = '';
-      }, 3200);
+      }, 4200);
     },
 
     showToast(text) {
@@ -914,7 +997,7 @@ function laundryApp() {
       if (this.toastTimer) clearTimeout(this.toastTimer);
       this.toastTimer = setTimeout(() => {
         this.toastMessage = '';
-      }, 2800);
+      }, 3200);
     },
 
     animateStats() {
@@ -968,7 +1051,6 @@ function laundryApp() {
       const x = event.clientX - rect.left;
       const y = event.clientY - rect.top;
 
-      // Subtle 3D tilt angle (-3.5deg to +3.5deg)
       const centerX = rect.width / 2;
       const centerY = rect.height / 2;
       const tiltX = ((y - centerY) / centerY) * -3.5;
