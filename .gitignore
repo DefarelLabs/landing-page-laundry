@@ -1,0 +1,22 @@
+# Dependency Node.js
+node_modules/
+
+# File build Tailwind & font (hanya dipakai saat edit di lokal)
+src/
+package.json
+package-lock.json
+tailwind.config.js
+
+# File arsip & folder hasil bungkus untuk upload hosting
+*.zip
+deploy-hosting/
+
+# Konfigurasi lokal editor & database lokal (hapus tanda # jika ada file .sql di folder proyek)
+.vscode/
+# *.sql
+
+# File log & cache sistem operasi
+npm-debug.log*
+*.log
+.DS_Store
+Thumbs.db

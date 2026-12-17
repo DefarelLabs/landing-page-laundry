@@ -19,40 +19,24 @@
     })();
   </script>
 
-  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS CDN & Config -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
-          },
-          boxShadow: {
-            'soft': '0 14px 36px -12px rgba(2, 132, 199, 0.16)',
-            'glow': '0 0 45px -10px rgba(14, 165, 233, 0.45)',
-            'nav': '0 10px 35px rgba(15, 23, 42, 0.09)',
-          }
-        }
-      }
-    };
-  </script>
-
   <!-- Custom CSS -->
   <link rel="stylesheet" href="assets/css/style.css" />
 
-  <!-- Konfigurasi Data & State Aplikasi (Harus dimuat sebelum Alpine.js) -->
+  <!-- Local Fonts -->
+  <link rel="stylesheet" href="assets/css/fonts.css" />
+
+  <!-- Compiled Tailwind CSS (Statis & Minified) -->
+  <link rel="stylesheet" href="assets/css/output.css" />
+
+  <!-- Custom CSS & Animasi -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+
+  <!-- State & Konfigurasi Aplikasi (Wajib sebelum Alpine.js) -->
   <script src="assets/js/app.js" defer></script>
 
-  <!-- Alpine.js v3 CDN -->
-  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
+  <!-- Local Alpine.js v3.14.8 -->
+  <script src="assets/vendor/alpine.min.js" defer></script>
+
 </head>
 
 <body
@@ -268,7 +252,7 @@
       <!-- Background Image & Kontras Overlay -->
       <div class="absolute inset-0 z-0">
         <img
-          src="https://images.unsplash.com/photo-1545173168-9f1947eebb7f?auto=format&fit=crop&w=1920&q=80"
+          src="assets/img/hero-laundry.jpg"
           alt="Mesin cuci modern Permana Laundry Tangerang"
           class="h-full w-full object-cover object-center scale-105"
         />
@@ -515,7 +499,7 @@
           <div x-init="observeReveal($el, 0)" class="reveal-left lg:col-span-6 relative">
             <div class="group relative overflow-hidden rounded-3xl shadow-2xl border border-slate-200/70 dark:border-slate-800">
               <img
-                src="https://images.unsplash.com/photo-1582735689369-4fe89db7114c?auto=format&fit=crop&w=1000&q=80"
+                src="assets/img/about-laundry.jpg"
                 alt="Hasil lipatan pakaian bersih dan rapi Permana Laundry"
                 class="h-[380px] sm:h-[440px] w-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
